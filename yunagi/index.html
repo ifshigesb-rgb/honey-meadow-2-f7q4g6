@@ -437,7 +437,7 @@ body.walking.onboard #joy{display:none}
 <dl>
 <dt>散步</dt><dd>点「散步」或按 G 出发。用方向键、WASD 或左侧摇杆走路，按住 Shift 快走。小地图可选目的地，随时能接手。</dd>
 <dt>视角</dt><dd>Q 切换第一视角和跟随视角，拖动环顾。手机左手走，右手划动转头。J、K 左右看，I、U 抬头和低头。</dd>
-<dt>进店</dt><dd>走近门口直接走进去，或按 E 自动进出。室内可自由走动。按 F 近看甫の小店里的手办。</dd>
+<dt>进店</dt><dd>走近门口直接走进去，或按 E 自动进出。室内可自由走动。按 F 近看甫の小店里的手办。看完特写，点左箭头或按 Esc 回到原地。</dd>
 <dt>电车</dt><dd>在站台点「乘车」或按 E，等车到站后自动上车。坐稳后稍等发车，也可以按 M。每站停稳后可下车或继续发车。</dd>
 <dt>市民</dt><dd>C 换装，空格招手，V 调整跟随距离。N 打开地图，R 回到甫の小店门前。</dd>
 <dt>声音</dt><dd>点喇叭开启声音，可分别调节配乐、环境和动作音量。B 开关声音，P 切换雨景，L 切换白天、暮色和雨夜。</dd>
@@ -1208,7 +1208,10 @@ if(uBlock.w>=8.){
 }
 
  if(group==100.){
-   if(uBlock.w==1.)p.y+=uEntry*.536;
+   if(uBlock.w==1.){
+    if(uRoof>.28){gl_Position=vec4(2.,2.,2.,1.);return;}
+    p.y+=uEntry*.536;
+   }
    if(uBlock.w==2.){p.x-=uEntry*.966;p.z+=uEntry*.139;}
    if(uBlock.w==5.){p.x-=uEntry*1.49;p.z+=uEntry*.301;}
    if(uBlock.w==7.){
@@ -3655,7 +3658,7 @@ function ramenShop(){
  light(.937,3.187,1.89,7.53,1.718,'#ff9836',.284)
  for(let j=0;j<5;j++){
    let x=-.082+j*.716
-   flag(j<3?100:0,()=>{box(x,2.168,1.061,.698,.679,.041,vermilion,18)
+   flag(j<3?100:1,()=>{box(x,2.168,1.061,.698,.679,.041,vermilion,18)
    plaque(['ら','あ','め','ん','nor'][j],x,2.181,1.092,.695,.682,7)})
  }
  for(let x of [-2.923,-2.184,-1.447,3.574,4.297,5.019])lampion(x,2.137,1.541,.274,true)
@@ -8446,7 +8449,8 @@ function townTime(t,dt){
  const crossing=mode!=='walk'&&w<35&&selection<0&&scatter<.01&&!splitView&&solo<.01&&replayFrom<0
  const foot=step*26*PI
  u.uWalker.value.set(px,foot,dir,crossing?step+.01:0)
- door=ease(door,+(anim<openUntil||crossing&&px<1.02||selection===-1&&w>42.24),dt,6,.001)
+ const byCounter=mode==='figure'||mode==='wagashi'
+ door=ease(door,+(!byCounter&&(anim<openUntil||crossing&&px<1.02||mode!=='walk'&&selection===-1&&w>42.24)),dt,byCounter?16:6,.001)
  u.uDoor.value=door
  roof=ease(roof,+openRoof,dt,5.94,.0008)
  for(let b of blocks)b.u.uRoof.value=b.i===selection?roof:0
@@ -8780,7 +8784,7 @@ function layout(split){
 }
 function backHome(){
  if(riding){leaveRide();return}
- if(feet.returnAt===selection&&selection>=0&&cues.includes(mode)){startStroll(false,true);return}
+ if(feet.returnAt===selection&&selection>=0){startStroll(true,true);canvas.focus({preventScroll:true});return}
  if(selection>=0&&!cues.includes(mode))goMode(cues[selection])
  else visit(-1)
 }
@@ -9083,7 +9087,6 @@ window.addEventListener('keydown',e=>{
  if(e.code==='KeyX')newTown(northern?4:expanded?16:8)
  if(e.code==='KeyR'||e.code==='Home'||e.key==='0')visit(-1) // return to the city overview
  if(e.code==='Escape')backHome()
- if(e.code==='KeyB')layout(!splitView)
  if(e.code==='KeyA')replay()
  if(e.code==='KeyV')explore(0,'vending')
  if(e.code==='KeyC')explore(0,'wagashi')
@@ -10039,7 +10042,7 @@ function startStroll(snap=false,resume=false){
  if(scatter>.01){scatter=0;expansion=+expanded}
  feet.returnAt=-1;feet.wasEntering=true
  selection=-1;openRoof=false;canID=-1;turnGoal=0
- if(resume&&feet.lastView){aim=feet.lastView.slice();mode='walk'}
+ if(resume&&feet.lastView){aim=feet.lastView.slice();mode='walk';if(snap){pose=aim.slice();[az,el,zoom]=pose;boomAngle=null}}
  else frameTo('walk',snap)
  if(snap){
    solo=0;soloIndex=-1;roof=0;scatter=0;air=1;rideMix=0;feet.blend=1
@@ -10060,7 +10063,7 @@ function enterStreetShop(i=feet.place,special=''){
  if(i<0||i>=cellCount()||fitting||onTrip())return
  if(!special&&stores[i]){crossDoor(i,feet.inside===i);return}
  resetInput();feet.returnAt=i;feet.lastView=aim.slice()
- if(i===0)openUntil=anim+3.82
+ if(i===0)openUntil=-1
  const destination=special||(i>=4?nooks[i-4]:['','soup','',''][i])
  visit(i,i!==3,destination)
 }
@@ -10070,7 +10073,8 @@ function personView(){
  frameTo('walk',true);pose[0]=aim[0]=az=prev;boomAngle=null
  if(inCar()){passengerView();pose=aim.slice()}
  refresh=true;updateUI()
- toast(feet.fp?'拖动环顾 · J / K 左右转':'回到跟随视角',1570)
+ const touch=matchMedia('(pointer: coarse)').matches
+ toast(feet.fp?(touch?'右手拖动环顾':'拖动环顾 · J / K 左右转'):'回到跟随视角',1570)
 }
 function chooseView(){
  if(feet.fp){personView();return}
@@ -10092,6 +10096,7 @@ function strollKey(e){
  }
  if(byID('streetGuide')?.open)return true
  if(mode!=='walk'){
+  if(e.code==='KeyG'&&!e.repeat&&feet.returnAt>=0&&feet.returnAt===selection){e.preventDefault();backHome();return true}
   if(e.code==='KeyG'&&!e.repeat&&selection===-1&&!touring&&!riding){e.preventDefault();startStroll();return true}
   return false
  }
@@ -10106,7 +10111,7 @@ function strollKey(e){
  if(e.code==='Escape'){hideUI?immersion():pendingCar()?cancelApproach():seated()&&tramState==='park'?alight():stopStroll()}
  else if(e.code==='KeyN')streetGuide()
  else if(e.code==='KeyH')immersion()
- else if(e.code==='KeyR'||e.code==='Home')homeStreet()
+ else if(e.code==='KeyR'||e.code==='Home'){if(!inCar())homeStreet();else toast('先到站下车，再回小店',1400)}
  else if(e.code==='KeyC'&&!onTrip())openFitting()
  else if(e.code==='KeyE'||e.code==='Enter')enterStreetShop()
  else if(e.code==='KeyF')enterStreetShop(0,'figure')
@@ -10158,7 +10163,13 @@ function walkStep(dt){
  f.blend=staticPose||reduced?+active:ease(f.blend,+active,dt,6.88,.0004)
  walker.root.visible=active||f.blend>.327&&selection<0
  if(old!==f.blend)refresh=true
- if(!active)return false
+ if(!active){
+  for(const b of blocks){
+   const p=b.u.uEntry
+   if(p?.value){p.value=ease(p.value,0,dt,11,.001);refresh=true}
+  }
+  return false
+ }
  const held=(k1,k2)=>+(arrows.has(k1)||arrows.has(k2))
  const allowed=!paused&&!showHelp&&!byID('streetGuide')?.open
  if(allowed){
@@ -11438,7 +11449,7 @@ function updateUI(){
   if(tramState!=='park')hint=stationHint()
  }else{
   const full=cues.includes(mode)
-  add('back',full?'全景':'',backHome,undefined,full?'compact':'icon',full?'全景':'返回单格')
+  add('back',full?(feet.returnAt===selection?'继续散步':'全景'):'',backHome,undefined,full?'compact':'icon',feet.returnAt===selection&&selection>=0?'继续散步':full?'全景':'返回单格')
   sep()
   if(selection>=8){hint=northActions(add,sep)}else if(selection>=4){hint=districtActions(add,sep)}else if(full){
    if(selection!==3)add('up','掀屋顶',()=>goMode('room'),undefined,'compact')

@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#11172b">
-<meta name="description" content="从甫の小店出发，在下雨的夕凪町逛逛。从一丁目到二丁目，沿着电车线看八个微缩街角。">
+<meta name="description" content="从甫の小店出发，在下雨的夕凪町逛逛。换上喜欢的衣服，用方向键或摇杆散步。从一丁目到二丁目，沿着电车线看八个微缩街角。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23161e35'/%3E%3Cpath d='M32 10A16 16 0 1 0 39 31A16 16 0 0 1 32 10' fill='%23f9d390'/%3E%3C/svg%3E">
 <title>夕凪町 · 一丁目</title>
 <style>
@@ -164,6 +164,197 @@ body.tracking #assist{background:#0e1528bd;border-radius:17px;color:var(--paper)
 @media(max-aspect-ratio:4/5){body.eight:has(#markers.rows) #assist{display:none}}
 @media(max-width:580px){#dock .compact svg{display:none}}
 
+#walkerUI{display:none}
+.walking #walkerUI{display:block}
+.walking #nav,.walking #markers{display:none!important}
+.walking #address,.walking #walkMap,.walking #joy{position:absolute;border:1px solid #e7f0ff38;background:#121e34dc;box-shadow:0 4px 24px #040b2030;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.walking #address{display:flex;gap:9px;align-items:center;left:50%;top:max(24px,env(safe-area-inset-top));transform:translateX(-50%);padding:0 18px 0 15px;height:41px;border-radius:24px;letter-spacing:.12em;color:#fff2db;font-size:14px}
+.walking #walkMap{left:var(--edge);bottom:var(--bt);width:128px;height:125px;border-radius:20px;overflow:hidden}
+.walking.eight #walkMap{width:174px;height:98px}
+#townMini{position:relative;cursor:pointer;inset:auto;width:100%;height:100%;pointer-events:none}
+.walking #dock #streetEnter{color:#342315;background:var(--gold);font-weight:650}
+.walking #joy{display:none;pointer-events:auto;touch-action:none;bottom:calc(var(--bt) + 96px);left:max(22px,4vw);width:118px;height:118px;background:#101f374d;border-radius:50%;border:1.5px solid #fff1cc7a;box-shadow:inset 0 0 22px #12193066,0 0 16px #0d132d44;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);user-select:none}
+#joy i{position:absolute;left:47%;top:7%;width:6%;height:6%;border-top:2px solid #fff6d7bb;border-left:2px solid #fff6d7bb;transform:rotate(45deg);pointer-events:none}
+#joy i:nth-child(2){left:87%;top:47%;transform:rotate(135deg)}
+#joy i:nth-child(3){left:47%;top:87%;transform:rotate(225deg)}
+#joy i:nth-child(4){left:7%;top:47%;transform:rotate(-45deg)}
+#knob{position:absolute;background:radial-gradient(circle at 38% 24%,#fff6d9fa,#ffce78bb);left:31%;top:31%;width:38%;height:38%;border-radius:50%;border:1px solid #fff5daa9;box-shadow:0 3px 9px #1d0e2470,inset 0 1px 3px #fff9;pointer-events:none}
+#joy.held #knob{background:#ffdb94}
+#joy.held{border-color:#ffd994ef}
+body.walking #assist{font-size:12px;background:#071022ad;line-height:1.44;letter-spacing:.043em;color:#f4f5ff;padding:6px 16px}
+@media(pointer:coarse),(max-width:740px),(max-height:550px){
+ .walking #joy{display:block}
+ .walking #walkMap,.walking.eight #walkMap{width:88px;height:84px;top:calc(max(15px,env(safe-area-inset-top)) + 51px);left:var(--edge);bottom:auto;border-radius:13px}
+ .walking.eight #walkMap{width:114px;height:65px}
+ .walking #address{top:calc(max(15px,env(safe-area-inset-top)) + 51px);font-size:12px;height:33px;gap:4px;padding:0 11px}
+ .walking #mapBell svg{width:15px}
+ body.walking #assist{font-size:11px}
+ .walking #dock button{padding-inline:10px}
+}
+@media(max-width:770px){.walking #dock button.compact svg{display:none}}
+@media(max-width:436px){
+ .walking #address{left:auto;right:61px;transform:none;padding-inline:10px;letter-spacing:.04em}
+ .walking #dock button{padding-inline:8px}
+}
+@media(max-width:365px){.walking #walkMap,.walking.eight #walkMap{width:94px;height:53px}.walking:not(.eight) #walkMap{height:66px;width:66px}.walking #address{right:57px}.walking #dock button{padding:0 7px}.walking #joy{width:96px;height:96px;bottom:calc(var(--bt) + 86px)}}
+@media(max-height:550px){
+ .walking #address{display:none}
+ .walking #joy{width:91px;height:91px;left:15px;bottom:16px}
+ body.walking #lower{left:82px;right:0}
+ .walking #walkMap,.walking.eight #walkMap{width:96px;height:57px;top:57px}
+ .walking:not(.eight) #walkMap{width:63px;height:63px}
+ .walking #dock button{padding-inline:8px}
+}
+@media(min-width:741px) and (max-width:950px) and (min-height:551px){.walking #address{left:43%}.walking #walkMap,.walking.eight #walkMap{width:137px;height:78px}.walking:not(.eight) #walkMap{height:98px;width:98px}.walking #dock button{padding-inline:11px}}
+@media(min-width:741px) and (min-height:551px) and (pointer:coarse){.walking #walkMap,.walking.eight #walkMap,.walking #address{top:max(86px,env(safe-area-inset-top))}}
+
+body.wardOpen #ui,body.wardOpen #restore{visibility:hidden!important}
+#dressing{--dress-edge:min(6vw,122px);--dresser:min(430px,43vw);margin:0;max-width:none;max-height:none;width:100%;height:100%;padding:0;border:none;color:var(--paper);background:transparent;overflow:hidden}
+#dressing::backdrop{background:none}
+#dressing[open]{display:grid;grid-template-columns:1fr var(--dresser);align-items:center;padding-inline:var(--dress-edge);column-gap:var(--dress-edge)}
+#portrait{height:min(86dvh,880px);display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;user-select:none}
+#mirror{flex:1;width:100%;cursor:grab;touch-action:none}
+#mirror:active{cursor:grabbing}
+#wardTurn{display:flex;align-items:center;gap:14px;padding-block:12px}
+#wardTurn .circle,#testStep{height:40px;background:#15263aaa;border:1px solid #d5f1ff38}
+#testStep{width:98px;border-radius:24px;font-size:13px;letter-spacing:.11em}
+#testStep[aria-pressed="true"]{background:#3d424a;color:var(--gold);border-color:#edc98d66}
+#wardrobe{display:flex;flex-direction:column;width:100%;color:var(--paper);background:linear-gradient(143deg,#202f46fa,#101a2dfa);border:1px solid #cbd9ec39;border-radius:27px;padding:24px 25px;box-shadow:0 24px 66px #0308154d;max-height:min(94dvh,680px);align-self:center;--wear-gap:19px}
+#wearHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#wearHead h2{font-family:var(--title,"Yu Mincho","Songti SC",SimSun,serif);letter-spacing:.132em;font-size:23px;line-height:1.45}
+#cancelLook{width:32px;height:32px;background:transparent;border-color:#dce5ff2b;box-shadow:none}
+#wearNav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#0c172ab2;border:1px solid #b8cff423;border-radius:14px;margin-top:17px}
+#wearNav button{border-radius:10px;font-size:14px;height:39px;color:#b3c7e2}
+#wearNav button[aria-pressed=true]{background:#364961;color:#fff4d9;box-shadow:inset 0 1px #deeeff1c}
+#wearNav button[aria-pressed=true] svg{color:var(--gold)}
+#wardFields{padding:0 3px 6px;min-height:min(323px,46dvh);overflow:auto;scrollbar-width:thin;scrollbar-color:#b3c6df36 transparent}
+.wearLabel{font-size:13px;font-weight:550;letter-spacing:.091em;color:#dce5f4;margin:var(--wear-gap) 0 10px;display:flex;justify-content:space-between;align-items:center}
+.wearLabel small{font-size:12px;font-weight:400;letter-spacing:.06em;color:#a4b6cf}
+.wearChoices{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wearChoices button{font-size:13px;height:39px;background:#283753b0;border:1px solid #ccdeff25;border-radius:12px;letter-spacing:.058em;color:#c6d4ed}
+#dressing button:not([aria-pressed=true]):focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.wearChoices.hair button[aria-pressed=true],.wearChoices.extras button[aria-pressed=true],.wearChoices.outfit button[aria-pressed=true]{background:#ffcc7221;border-color:#ffd383b5;color:var(--gold)}
+.wearChoices.dye,.wearChoices.complexion,.wearChoices.cloth{display:flex;flex-flow:row wrap;align-items:center;gap:6px 10px}
+.wearChoices.cloth{gap:9px 15px}
+.wearChoices.dye button,.wearChoices.complexion button,.wearChoices.cloth button{background:none;padding:3px;height:39px;width:39px;border:none;border-radius:50%;position:relative}
+.wearChoices button i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:var(--paint);box-shadow:inset 0 1px 4px #ffffff4f,inset 0 -2px 2px #050c2217;border:1px solid #ffffff28;color:#2c2731}
+.wearChoices .dark i{color:white}
+.wearChoices i svg{width:16px;height:16px;display:none}
+.wearChoices [aria-pressed=true] i{outline:2px solid var(--gold);outline-offset:2px}
+.wearChoices [aria-pressed=true] i svg{display:block}
+.wearChoices.extras button,.wearChoices.outfit button{height:91px;flex-flow:column nowrap;position:relative;gap:11px}
+.wearChoices.outfit button>svg,.wearChoices.extras button>svg{height:27px;width:27px;stroke-width:1.29}
+.wearChoices.extras button i{display:none}
+.wearChoices.extras button[aria-pressed=true] i{display:flex;position:absolute;right:6px;top:6px;background:var(--gold);width:15px;height:15px;outline:none}
+.wearChoices.extras button i svg{width:12px;height:12px}
+#wearSave{display:grid;grid-template-columns:1fr 1.37fr;gap:11px;padding-top:17px;margin-top:14px;border-top:1px solid #c9e0ff1c}
+#wearSave button{height:45px;border-radius:14px;background:#344662;color:#e3eeff;font-size:14px}
+#wearSave #saveLook{color:#2b241b;background:var(--gold);font-weight:650}
+#wearSave #saveLook:hover{background:#ffe6ac}
+@media(hover:hover){#wardrobe .wearChoices button:not([aria-pressed=true]):hover,#wearNav button:not([aria-pressed=true]):hover,#wardTurn button:hover,#cancelLook:hover,#wearSave #luckyLook:hover{background-color:#395476;color:#fff}}
+@media(max-height:696px),(max-width:930px){
+ #wardrobe{padding:17px 18px;--wear-gap:13px}
+ #wearNav{margin-top:13px}
+ #wearSave{margin-top:10px;padding-top:12px}
+ .wearChoices.extras button,.wearChoices.outfit button{height:73px;gap:6px}
+ #dressing{--dress-edge:4.15vw;--dresser:min(395px,46vw)}
+ .wearChoices.cloth{gap:7px 8px}
+}
+@media(max-width:740px) and (min-height:550px),(max-aspect-ratio: 4/5) and (min-height:680px){
+ #dressing[open]{display:flex;flex-direction:column;justify-content:stretch;padding:0 0 env(safe-area-inset-bottom)}
+ #portrait{flex:1;min-height:0;width:100%;padding-top:max(7px,env(safe-area-inset-top))}
+ #wardTurn{gap:13px;padding:0 0 11px}
+ #wardTurn .circle,#testStep{height:34px;font-size:12px}
+ #wardTurn .circle{width:34px}
+ #wardrobe{width:min(100%,540px);border-radius:22px 22px 0 0;padding:15px 20px 14px;max-height:min(54dvh,474px);--wear-gap:12px;flex-shrink:0}
+ #wearHead h2{font-size:20px}#cancelLook{height:29px;width:29px}
+ #wearNav{margin-top:9px;padding:3px}
+ #wearNav button{height:32px;font-size:13px}
+ #wardFields{min-height:0;height:min(29.5dvh,252px);padding-bottom:5px}
+ .wearLabel{font-size:12px;margin:var(--wear-gap) 0 5px}
+ .wearChoices{gap:6px}
+ .wearChoices button{height:34px;font-size:12px}
+ .wearChoices.extras button,.wearChoices.outfit button{height:68px;gap:7px}
+ .wearChoices.extras button>svg,.wearChoices.outfit button>svg{width:22px;height:22px}
+ .wearChoices.dye button,.wearChoices.complexion button,.wearChoices.cloth button{height:33px;width:33px}
+ .wearChoices.cloth{gap:7px}
+ #wearSave{padding-top:10px;margin-top:3px}
+ #wearSave button{height:40px;font-size:13px}
+}
+@media(max-height:549px){
+ #dressing{--dress-edge:2vw;--dresser:51vw}
+ #wardrobe{padding:10px 14px;--wear-gap:9px;max-height:95dvh;border-radius:18px}
+ #wearHead h2{font-size:15px}#cancelLook{width:24px;height:24px}#cancelLook svg{width:13px;height:13px}
+ #wearNav{margin-top:6px;padding:2px}
+ #wearNav button{font-size:12px;height:26px;gap:3px}#wearNav button svg{height:14px;width:14px}
+ #wardFields{min-height:0;height:49dvh}
+ .wearChoices{gap:4px}.wearLabel{font-size:11px;margin:7px 0 3px}
+ .wearChoices button{height:28px;border-radius:8px;font-size:11px}
+ .wearChoices.extras button,.wearChoices.outfit button{height:56px;gap:4px}
+ .wearChoices.dye,.wearChoices.complexion,.wearChoices.cloth{gap:5px}
+ .wearChoices.dye button,.wearChoices.complexion button,.wearChoices.cloth button{height:30px;width:30px}
+ .wearChoices.extras button>svg,.wearChoices.outfit button>svg{width:19px;height:19px}
+ #wearSave{margin-top:5px;padding-top:7px;gap:6px}
+ #wearSave button{height:33px;font-size:12px;gap:3px}
+ #wardTurn{padding:6px 0;gap:8px}#wardTurn .circle,#testStep{height:32px}#wardTurn .circle{width:32px}#testStep{width:81px;font-size:12px}
+}
+@media(max-width:390px) and (min-height:550px){
+ #wardrobe{padding-inline:15px;--wear-gap:8px}
+ .wearChoices.cloth{gap:6px}
+ .wearChoices.dye,.wearChoices.complexion{gap:7px}
+}
+
+@media(max-width:1000px){#zooms{display:none}}
+@media(min-width:741px) and (min-height:550px){
+  .wearChoices.cloth{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;justify-items:center}
+  .wearChoices.cloth button{width:min(38px,4vw);height:min(38px,4vw)}
+}
+@media(max-width:740px) and (min-height:550px){
+ .wearChoices.cloth{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;justify-items:center}
+ .wearChoices.cloth button{height:min(35px,8.8vw);width:min(35px,8.8vw)}
+}
+@media(max-height:720px) and (min-height:550px) and (max-width:740px),(max-height:432px) and (min-width:460px){
+ #wardFields[data-tab="0"]{display:grid;grid-template-columns:41px minmax(0,1fr);align-items:center;column-gap:3px;row-gap:6px;padding-block:9px}
+ #wardFields[data-tab="0"] .wearLabel{flex-direction:column;align-items:start;gap:1px;margin:0}
+ #wardFields[data-tab="0"] .wearLabel small{font-size:10px}
+ #wardFields[data-tab="0"] .wearChoices.hair button{font-size:11.5px;letter-spacing:.02em;height:30px}
+ #wardFields[data-tab="0"] .wearChoices.dye,#wardFields[data-tab="0"] .wearChoices.complexion{gap:min(6px,.8vw)}
+ #wardFields[data-tab="0"] button:has(i){width:30px;height:30px}
+ #wardFields[data-tab="1"] .wearChoices{gap:7px}
+ #wardFields[data-tab="1"] button{height:36px;gap:4px;display:flex;flex-direction:row;font-size:11px}
+ #wardFields[data-tab="1"] button>svg{height:17px;width:17px}
+ #wardFields[data-tab="1"] button:has(i){width:29px;height:29px}
+ #wardFields[data-tab="1"] .wearChoices.cloth{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;justify-items:center}
+ #wardFields[data-tab="1"] .wearLabel{margin:5px 0 5px}
+ #wardFields[data-tab="2"] button{height:57px;gap:4px}
+}
+@media(max-height:372px) and (min-width:460px){
+  #wardFields[data-tab="0"]{padding-block:4px}
+  #wardFields[data-tab="0"] .wearChoices.hair button{height:26px}
+  #wardFields[data-tab="1"] .wearLabel{display:none}
+  #wardFields[data-tab="1"] .wearChoices{margin-top:8px}
+  #wardFields[data-tab="2"] .wearLabel{margin:3px 0 2px}
+  #wardFields[data-tab="2"] button{height:53px}
+}
+@media(min-width:741px) and (max-height:621px){
+ #wardFields{min-height:0}
+ #wardrobe{--wear-gap:10px}
+ #wardFields .wearLabel{margin:10px 0 6px}
+}
+@media(max-width:365px) and (max-height:640px){
+ #wardrobe{max-height:55.5dvh;padding:11px 12px 10px}
+ #wearSave{padding-top:7px;margin-top:2px}#wearSave button{height:34px}
+ #wearHead h2{font-size:17px}#wearNav button{height:28px}
+}
+@media(max-height:549px) and (max-width:455px){
+ #dressing[open]{display:flex;flex-direction:column;overflow-y:auto;padding:0}
+ #portrait{min-height:226px;height:44dvh}
+ #wardrobe{width:100%;max-height:none}
+ #wardFields{height:205px}
+ .walking #joy{bottom:68px;width:77px;height:77px}
+ body.walking #lower{left:0}
+}
+
 </style>
 </head><body>
 <canvas id="diorama" aria-label="夕凪町的微缩街角。点建筑进入单格，拖动旋转，滚轮缩放，按空格分合，按问号查看操作。" tabindex="0"></canvas>
@@ -184,6 +375,8 @@ body.tracking #assist{background:#0e1528bd;border-radius:17px;color:var(--paper)
 <button id="restore" class="circle" aria-label="显示操作栏"></button>
 <dialog id="help" aria-labelledby="helpTitle"><div class="row"><h2 id="helpTitle">在夕凪町散步</h2><button id="close" class="circle" aria-label="关闭"></button></div>
 <dl>
+<dt>散步</dt><dd>点「散步」或按 G 出发。用方向键、WASD 或左下角的摇杆走路，按住 Shift 快走。拖动街景可以环顾。</dd>
+<dt>市民</dt><dd>C 换装，V 切换视角，空格招手。走近店铺后按 E 或点底栏的店铺按钮。点小地图或按 R 回到小店门口。</dd>
 <dt>环顾</dt><dd>拖动旋转，滚轮或双指缩放。右键拖动或双指平移。</dd>
 <dt>分合</dt><dd>在全景中按空格分开或拼合。电车会先返回站台。</dd>
 <dt>探店</dt><dd>选「四格」或「八格」，点街角或按数字键 1–8 进入。点彩色方格可切换地点。</dd>
@@ -1138,11 +1331,24 @@ void main(){
  float shade=texture2D(uAtlas,st).a;
  gl_FragColor=vec4(vec3(.033,.043,.1)*mix(.64,1.,showPart),shade*.73);
 }`
-const glassFragment=surfaceHeader+`
+const glassFragment=surfaceHeader+`// A soft, dithered cutaway leaves a clear view of the resident when a small
+// object or the near edge of a roof still sits between the camera and the street.
+uniform vec4 uStroll;
+void clearSight(){
+ if(uStroll.w<.5||uReverse>.5)return;
+ vec3 p=mat3(viewMatrix)*(uBlock.xyz+townVector(P)-uStroll.xyz);
+ if(p.z<.36)return;
+ float w=smoothstep(.345,.947,p.z);
+ float radius=length(p.xy*vec2(.94,.815));
+ float fade=w*(1.-smoothstep(1.07,1.99,radius));
+ if(fade>.997||fade>fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;
+}
+
+
 void main(){
  if(showPart<.04||uReverse>.5&&P.y<.17)discard;
  vec3 n=normalize(N);
- float grazing=1.-abs(dot(normalize(wardVector(cameraPosition-uBlock.xyz)-P),n));
+ clearSight();float grazing=1.-abs(dot(normalize(wardVector(cameraPosition-uBlock.xyz)-P),n));
  float pane=fract((P.x+P.z)*.675-P.y*.415);
  float slash=smoothstep(.005,.017,pane)*(1.-smoothstep(.044,.073,pane))+.42*smoothstep(.08,.09,pane)*(1.-smoothstep(.096,.11,pane));
  vec2 d=min(st,1.-st);
@@ -1167,11 +1373,24 @@ void main(){
  col=mix(col,vec3(.894,.945,.997),sat(scatter));
  gl_FragColor=vec4(col*mix(.64,1.,showPart),a*mix(.49,1.,far));
 }`
-const solidFragment=surfaceHeader+`
+const solidFragment=surfaceHeader+`// A soft, dithered cutaway leaves a clear view of the resident when a small
+// object or the near edge of a roof still sits between the camera and the street.
+uniform vec4 uStroll;
+void clearSight(){
+ if(uStroll.w<.5||uReverse>.5)return;
+ vec3 p=mat3(viewMatrix)*(uBlock.xyz+townVector(P)-uStroll.xyz);
+ if(p.z<.36)return;
+ float w=smoothstep(.345,.947,p.z);
+ float radius=length(p.xy*vec2(.94,.815));
+ float fade=w*(1.-smoothstep(1.07,1.99,radius));
+ if(fade>.997||fade>fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;
+}
+
+
 void main(){
  if(showPart<.04)discard;
  if(uRoof>.55&&showPart<1.&&uBuild>8.12&&hash(floor(gl_FragCoord.xy))>showPart)discard;
- float m=floor(C.w+.5);
+ clearSight();float m=floor(C.w+.5);
  if(uReverse>.5&&P.y<.17)discard;
  vec4 tex=st.x<0.?vec4(1.):texture2D(uAtlas,st);
  if(tex.a<.18)discard;
@@ -5144,7 +5363,7 @@ function townTime(t,dt){
  const w=(sim+8.5)%43,step=w<20?clamp(w/15):clamp(1-(w-20)/15)
  const dir=w<17.42?1:-1
  const px=.45+13.814*clamp((step-.112)/.888)
- const crossing=w<35&&selection<0&&scatter<.01&&!splitView&&solo<.01&&replayFrom<0
+ const crossing=mode!=='walk'&&w<35&&selection<0&&scatter<.01&&!splitView&&solo<.01&&replayFrom<0
  const foot=step*26*PI
  u.uWalker.value.set(px,foot,dir,crossing?step+.01:0)
  door=ease(door,+(anim<openUntil||crossing&&px<1.02||selection===-1&&w>42.24),dt,6,.001)
@@ -5289,6 +5508,7 @@ function updateWest(dt){
 function preset(name){
  const sma=aspect<.79
  const tab={
+ walk:walkViews[feet.mode],
  town:expanded?[sma?1.509:.286,sma?.921:.563,1,0,1.42,0,0]:[sma?.139:.433,sma?.748:.568,1,0,1.26,0,0],
  ride:[.295,.273,1,0,1.817,0,4.615,7.284],
  shrine:[.336,.441,1,0,1.775,0,0],
@@ -5329,6 +5549,7 @@ function goMode(next){
 }
 function visit(i,force=false,next=''){
  if(i>=cellCount())return
+ strollVisit(i)
  if(riding){riding=false;railWait=-1}
  if(!force&&i!==selection&&(i===3||splitView&&i===-1)&&(abs(train)>.001||tramState!=='park')){
   approachTown(()=>visit(i,true,next));return
@@ -5345,6 +5566,7 @@ function layout(split){
 }
 function backHome(){
  if(riding){leaveRide();return}
+ if(feet.returnAt===selection&&selection>=0&&cues.includes(mode)){startStroll(false,true);return}
  if(selection>=0&&!cues.includes(mode))goMode(cues[selection])
  else visit(-1)
 }
@@ -5379,15 +5601,18 @@ function computeCamera(dt){
  for(let i=0;i<pose.length;i++)pose[i]=ease(pose[i],aim[i],dt,8.49,.000012)
  ;[az,el,zoom]=pose
  turnAngle=ease(turnAngle,turnGoal,dt,11.52,.00007)
- const a=az,b=el
+ const a=az,b=mode==='walk'?walkAngle(az,el,dt):el
+ if(mode==='walk')el=b;else boomAngle=null
  const forward=V(cos(b)*sin(a),sin(b),cos(b)*cos(a))
  const right=V(cos(a),0,-sin(a)),up=V().crossVectors(forward,right)
- const dist=(mobile?37.5:44.36)*(1+(1.05+.218*v+widthRatio*(1.86+.4*v))*(1-isolate))
+ const cityDist=(mobile?37.5:44.36)*(1+(1.05+.218*v+widthRatio*(1.86+.4*v))*(1-isolate))
+ const dist=cityDist*(1-feet.blend)+feet.blend*13.86
  const center=V(8-16*widthRatio,0,8)
+ if(feet.blend>0)center.lerp(V(feet.cameraX,feet.cameraY,feet.cameraZ),feet.blend)
  if(rideMix>0)center.lerp(V(trainX+16+train,0,16+trainZ),rideMix)
  if(focusID>=0)center.lerp(blocks[focusID].root.position,isolate)
  let target=center.clone().add(V(pose[3],pose[4],pose[5]))
- const func=(x,y,z)=>{let p=V(x,y-pose[4],z);const factor=dist/(dist-forward.dot(p));upper=max(upper,up.dot(p)*factor);lower=min(lower,up.dot(p)*factor);wide=max(wide,abs(right.dot(p))*factor)}
+ const func=(x,y,z)=>{let p=V(x,y-pose[4],z);const factor=cityDist/(cityDist-forward.dot(p));upper=max(upper,up.dot(p)*factor);lower=min(lower,up.dot(p)*factor);wide=max(wide,abs(right.dot(p))*factor)}
  let upper=-999,lower=999,wide=0
  const ext=8+(8+stepZ*v)*(1-isolate),hor=8+(8+16*widthRatio+columns*stepX*v)*(1-isolate)
  for(let i of [-1,1])for(let j of [-1,1]){
@@ -5423,6 +5648,7 @@ function intent(end=true){
  if(end&&spin){spin=false;updateUI()}
 }
 function nudge(dx,dy){
+ if(mode==='walk')return
  const k=2*fit/Ht
  aim[3]=clamp(aim[3]+k*(dy*sin(el)*sin(az)-dx*cos(az)),-27,27)
  aim[5]=clamp(aim[5]+k*(dy*sin(el)*cos(az)+dx*sin(az)),-27,27)
@@ -5444,7 +5670,7 @@ function rotate(dx,dy){
   aim[1]=figPitch;return
  }
  aim[0]-=dx*4.55/speed()
- aim[1]=clamp(aim[1]+dy*2.471/speed(),.084,1.509)
+ aim[1]=clamp(aim[1]+dy*2.471/speed(),mode==='walk'?.149:.084,1.509)
 }
 function getPair(){let [p,q]=[...pointers.values()];return [Math.hypot(p.x-q.x,p.y-q.y),(p.x+q.x)*.5,(p.y+q.y)*.5]}
 function picking(x,y){
@@ -5499,6 +5725,10 @@ function wrap(choice){bloom=choice;refresh=true;updateUI()}
 function stroke(){patAt=anim;refresh=true;updateUI()}
 function carDoor(){if(tramState==='park'){trainPark=!trainPark;refresh=true;updateUI()}}
 function tap(x,y){
+ if(mode==='walk'){
+  if(Math.hypot((x/W-.5)*aspect,y/Ht-.5)<.174)waveHello()
+  return
+ }
  if(riding){leaveRide();return}
  let r=picking(x,y)
  if(selection<0){
@@ -5556,7 +5786,7 @@ canvas.addEventListener('pointerdown',e=>{
 })
 canvas.addEventListener('pointermove',e=>{
  if(!pointers.has(e.pointerId)){
-  if(selection===-1&&e.pointerType!=='touch'&&!hideUI&&!touring&&solo<.02&&haveFrame){
+  if(mode!=='walk'&&selection===-1&&e.pointerType!=='touch'&&!hideUI&&!touring&&solo<.02&&haveFrame){
    let hit=hitBlock(picking(e.clientX,e.clientY)),tag=byID('hover')
    tag.hidden=hit<0
    if(hit>=0){tag.textContent=names[hit];tag.style.transform='translate('+min(W-142,e.clientX+16)+'px,'+max(12,e.clientY-42)+'px)'}
@@ -5598,7 +5828,8 @@ canvas.oncontextmenu=e=>e.preventDefault()
 canvas.addEventListener('wheel',e=>{e.preventDefault();intent();byID('hover').hidden=true;wheelZoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?22:1),-181,181)*.00172),e.clientX,e.clientY)},{passive:false})
 window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return
- if(showHelp){if(e.key==='Escape')help(false);return}
+ if(showHelp){if(e.key==='Escape'){e.preventDefault();help(false)}return}
+ if(strollKey(e))return
  if(e.key===' '&&e.target.tagName==='BUTTON')return
  if(e.key==='Tab')return
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home'].includes(e.code))e.preventDefault()
@@ -5612,7 +5843,7 @@ window.addEventListener('keydown',e=>{
  if(/^[1-8]$/.test(e.key)){if(+e.key>cellCount()){newTown(true);expansion=1}visit(Number(e.key)-1)}
  if(e.code==='KeyJ'){if(riding)leaveRide();else requestTrip(true)}
  if(e.code==='KeyX')newTown(!expanded)
- if(e.code==='KeyR'||e.code==='Home'||e.key==='0')visit(-1)
+ if(e.code==='KeyR'||e.code==='Home'||e.key==='0')visit(-1) // return to the city overview
  if(e.code==='Escape')backHome()
  if(e.code==='KeyB')layout(!splitView)
  if(e.code==='KeyA')replay()
@@ -5657,6 +5888,835 @@ function tickTour(){
  if(t>92&&t<99&&tramState==='park'&&train<-8)parkTo(0)
  if(mode==='figure')turnGoal=tau*travel(t,12.94,16.85)
  else if(cues.includes(mode)||mode==='town')aim[0]=angleNear(preset(mode)[0]-.121+.059*(t-itinerary[next][0]),az)
+}
+
+// Index the actual moulds of lamp posts, bikes, shrubs, ticket machines etc.
+// Keep the pavement and the moving train separate from permanent obstacles.
+function townWalls(tile,arr){
+ const baseX=tile.origin.x,baseZ=tile.origin.z,structs=[]
+ for(let b of arr.pieces){
+  if(b.part>=26&&b.part<=38||b.part>=65&&b.part<=72||b.part>=201)continue
+  let x0=1e3,z0=1e3,x1=-1e3,z1=-1e3,lo=1e3,hi=-1e3
+  for(let i=b.start*16;i<b.end*16;i+=16){
+   x0=min(x0,arr[i]);x1=max(x1,arr[i])
+   lo=min(lo,arr[i+1]);hi=max(hi,arr[i+1])
+   z0=min(z0,arr[i+2]);z1=max(z1,arr[i+2])
+  }
+  if(hi<.376||lo>1.63||z0>4.59&&tile.gz===1)continue
+  const i=tile.i
+  if(i===3&&hi<.88&&z1> -2.48)continue
+  if(i===4&&x0<-.1&&x1> -2.9&&z1>-.959&&hi<1.17)continue
+  if(i===6&&z0<-.831&&z1> -2.11&&hi<1.69)continue
+  // The interior of a shop is reached through the visit action.
+  if((i===0||i===1||i===2||i===5||i===7)&&x0>=bounds[i][0][0]+.23&&x1<=bounds[i][0][3]-.23&&z0>=bounds[i][0][2]+.22&&z1<=bounds[i][0][5]-.605)continue
+  structs.push([x0+baseX,z0+baseZ,x1+baseX,z1+baseZ])
+ }
+ tile.walkWalls=structs
+}
+const decks=[
+ [-5.42,-5.67,3.62,1.435],[-3.69,-5.82,5.54,1.45],[-5.66,-2.792,2.205,1.963],null,
+ [-5.52,-6.97,2.58,-.839],[-3.2,-5.81,5.598,1.71],[-6.89,-3.452,3.79,3.446],[-3.193,-3.258,5.763,2.408]
+]
+const bridgeX=-32-1.536,bridgeZ=16-1.482
+const roadGrid={count:0,origin:0,scale:16,w:0,h:0,radius:.224,blocks:null}
+function preparePaths(){
+ const c=roadGrid
+ if(c.count===cellCount())return
+ const s=c.scale
+ c.count=cellCount();c.origin=expanded?-40:-8;c.w=(24-c.origin)*s;c.h=32*s
+ const w=c.w,h=c.h,ox=c.origin
+ const pixels=new Uint8Array(w*h)
+ const px=x=>(x-ox)*s,pz=z=>(z+8)*s
+ // Rounded clearances let the shoulder slide around the corner of a post.
+ function barrier(l,t,r,b,space=c.radius,value=1){
+  const a=max(0,floor(px(l-space))),e=min(w,ceil(px(r+space)))
+  const y0=max(0,floor(pz(t-space))),y1=min(h,ceil(pz(b+space)))
+  for(let j=y0;j<y1;j++){
+   const z=(j+.5)/s-8,dz=max(t-z,0,z-b)
+   for(let i=a;i<e;i++){
+    const x=(i+.5)/s+ox,dx=max(l-x,0,x-r)
+    if(!space||dx*dx+dz*dz<=space*space)pixels[j*w+i]=value
+   }
+  }
+ }
+ for(let k=0;k<cellCount();k++){
+  const t=blocks[k],a=decks[k]
+  if(a)barrier(a[0]+t.origin.x,a[1]+t.origin.z,a[2]+t.origin.x,a[3]+t.origin.z)
+  for(const v of t.walkWalls)barrier(...v)
+ }
+ // Platform edges, left and right stair openings, and the rails at both crossings.
+ barrier(12.236,13.577,22.458,13.742,.14)
+ barrier(12.23,13.59,12.35,15.946,.126)
+ barrier(12.23,18.132,12.35,20.65,.126)
+ barrier(22.323,13.602,22.443,16.315,.119)
+ barrier(22.323,18.495,22.443,20.65,.119)
+ barrier(11.38,16.303,12.6,17.781,0,0)
+ barrier(22.08,16.575,23.5,18.154,0,0)
+ for(let x of [8,-24])barrier(x-3.14,20.103,x+3.14,20.72,.166)
+ if(expanded){
+   // The player can climb the shrine steps and the convex cedar bridge.
+   barrier(-34.96,-.628,-32.03,1.391,0,0)
+   barrier(-34.91,-.896,-32.04,-.674,.09)
+   barrier(bridgeX-5.566,bridgeZ-.436,bridgeX+5.893,bridgeZ+.436,0,0)
+   barrier(bridgeX-5.559,bridgeZ-.406,bridgeX-5.041,bridgeZ+.386,0,0)
+ }
+ c.blocks=pixels
+}
+function streetHeight(x,z){
+ const ax=min(abs(x-8),abs(x+24))
+ const outside=max(0,3.88-ax),front=max(0,4.56-abs(z-8))
+ let y=sideY*travel(.92-Math.hypot(outside,front),-.177,.148)
+ if(x>11.235&&x<23.588&&z>13.51){
+  if(x>=12.271&&x<=22.437)y=.819
+  else if(x<12.271&&z>=15.91&&z<18.172)y=sideY+.663*clamp((x-11.245)/1.026)
+  else if(x>=22.437&&z>=16.297&&z<18.53)y=sideY+.663*clamp((23.522-x)/1.085)
+ }
+ if(z>19.736&&ax>3.49&&x<11.36)y+=.206*travel(z,19.756,20.092)*travel(ax,3.45,3.763)
+ if(expanded){
+  const delta=abs(x-bridgeX)
+  if(abs(z-bridgeZ)<.504&&delta<5.82)y=delta<4.9?.6+1.036*(1-delta*delta/(4.901*4.901)):.156+.444*travel(5.82-delta,0,.92)
+  if(abs(x+33.478)<1.532&&z>=-.664&&z<=1.287)y=.181+.753*clamp((1.254-z)/1.801)
+ }
+ return y
+}
+function streetOpen(x,z){
+ const c=roadGrid
+ if(x<c.origin+.387||x>23.584||z< -7.58||z>20.321)return false
+ const k=floor((z+8)*c.scale)*c.w+floor((x-c.origin)*c.scale)
+ return c.blocks[k]===0
+}
+function strollSweep(actor,dx,dz){
+ const pieces=max(1,ceil(Math.hypot(dx,dz)/.041))
+ const x=actor.x,z=actor.z
+ dx/=pieces;dz/=pieces
+ for(let i=0;i<pieces;i++){
+  if(streetOpen(actor.x+dx,actor.z+dz)){actor.x+=dx;actor.z+=dz}
+  else if(streetOpen(actor.x+dx,actor.z))actor.x+=dx
+  else if(streetOpen(actor.x,actor.z+dz))actor.z+=dz
+ }
+ return [actor.x-x,actor.z-z]
+}
+const corners=[
+ [-5.7,-5.647,3.88,1.968],[-3.851,-5.6,5.72,2.591],[-5.79,-2.843,2.75,3.295],
+ [-4.666,-2.583,7.172,4.274],[-5.875,-6.703,2.757,3.51],[-3.424,-5.84,5.838,3.34],[-7.092,-3.613,4.12,3.699],[-3.267,-3.292,5.863,3.21]
+]
+function walkingPlace(x,z){
+ let which=-1,dist=2.244
+ for(let i=0;i<cellCount();i++){
+  const [a,b,c,d]=corners[i],u=x-blocks[i].origin.x,v=z-blocks[i].origin.z
+  const cur=Math.hypot(max(a-u,0,u-c),max(b-v,0,v-d))
+  if(cur<dist){dist=cur;which=i}
+ }
+ return which
+}
+
+// A resident uses the town's original moulds. Merge each rigid piece once, then
+// articulate the joints by moving the small hierarchy, never the town geometry.
+const lookBook={
+ hair:['碎短发','齐耳短发','高马尾','软卷发','清爽寸头','长直发'],
+ dye:[['墨黑','#272337'],['栗棕','#633932'],['焦糖','#b56238'],['浅金','#ecbb71'],['雾银','#b4bdce'],['莓紫','#83435f']],
+ complexion:[['暖杏','#ffcc9b'],['瓷白','#ffe0c4'],['小麦','#e6a16f'],['蜜棕','#bb7653'],['深棕','#834831']],
+ outfit:['飞行夹克','连帽卫衣','背带裤','长风衣','百褶裙'],
+ cloth:[['琥珀黄','#f7b130'],['海松绿','#20988e'],['珊瑚红','#e75646'],['湖水蓝','#528ad6'],['丁香紫','#9574c7'],['米白','#f5dfb9'],['夜蓝','#314167'],['樱花粉','#f192aa']],
+ extras:['圆框眼镜','帆布背包','针织围巾','头戴耳机','透明雨伞','贝雷帽']
+}
+const closetKey='yunagi.resident.look.v1'
+const basicLook=()=>({hair:0,dye:0,complexion:0,outfit:0,cloth:0,extras:6})
+function readLook(){
+ const a=basicLook()
+ try{
+  const saved=JSON.parse(localStorage.getItem(closetKey))
+  for(const key of Object.keys(a))if(Number.isInteger(saved?.[key])&&saved[key]>=0&&saved[key]<(key==='extras'?64:lookBook[key].length))a[key]=saved[key]
+ }catch{}
+ return a
+}
+let myLook=readLook(),fitting=false,temporaryLook=null,walker=null
+function characterPaint(){
+ return new T.ShaderMaterial({
+  uniforms:{inside:U(0),dusk:shared.uDusk,lightPos:U(V())},
+  vertexShader:`
+   attribute vec4 paint;varying vec4 coat;varying vec3 shade;varying vec3 at;
+   void main(){
+    coat=paint;
+    vec4 v=modelMatrix*vec4(position,1.);
+    at=v.xyz;
+    shade=vec3(vec4(normalMatrix*normal,0.)*viewMatrix);
+    gl_Position=projectionMatrix*viewMatrix*v;
+   }`,
+  fragmentShader:`
+   varying vec4 coat;varying vec3 shade,at;uniform vec3 lightPos;uniform float inside,dusk;
+   void main(){
+    vec3 n=normalize(shade),eye=normalize(cameraPosition-at);
+    vec3 key=normalize(vec3(-.58,.84,.62));
+    vec3 fill=normalize(vec3(.84,.52,-.46));
+    float lambert=dot(n,key),edge=1.-abs(dot(n,eye));
+    float gloss=pow(max(0.,dot(n,normalize(eye+key))),19.);
+    float direct=max(0.,lambert);float rim=max(0.,dot(n,fill));
+    vec3 light=vec3(.67,.685,.76)+vec3(.414,.371,.314)*direct+vec3(.238,.244,.324)*rim;
+    light+=.086*n.y;
+    light+=vec3(.189,.103,.038)*(1.-inside)*smoothstep(-.5,.7,n.z+.23)*(.64+.26*dusk);
+    float h=at.y-lightPos.y;
+    vec3 c=coat.rgb*light;
+    c+=vec3(.91,.95,1.)*(gloss*(coat.a==7.?.31:coat.a==18.?.031:.069)+.073*edge*edge*max(.0,n.y+.61));
+    c+=vec3(.128,.214,.346)*rim*edge+vec3(.142,.079,.032)*direct*edge;
+    if(coat.a==1.)c=coat.rgb;
+    c*=.851+.149*smoothstep(.0,.25,h);
+    gl_FragColor=vec4(c,1.);
+   }`
+ })
+}
+function buildCitizen(look){
+ const startSeed=seed,oldTransform=transform,oldPhase=phase,oldCoat=coat,oldFlags=flags,oldOffset=offset,oldCount=count
+ const mat=characterPaint(),root=new T.Group(),allGeo=[],allMat=[mat]
+ const skin=lookBook.complexion[look.complexion][1],hair=lookBook.dye[look.dye][1],fabric=lookBook.cloth[look.cloth][1]
+ const tint=(clr,k,b=0)=>rgb(clr).map(v=>clamp(v*k+b))
+ const shade=tint(fabric,.74),hi=tint(fabric,.73,.263),glint=tint(hair,.86,.109)
+ const ink='#282538',denim='#364664',sole='#fff0c8',lip='#6a352e',capCol=look.cloth===2?'#30486a':'#af423c',boot='#b44837'
+ const acc=k=>!!(look.extras&(1<<k))
+ const glasses=acc(0),pack=acc(1),scarf=acc(2),phones=acc(3),umbrella=acc(4),cap=acc(5)
+ const hairdo=look.hair,style=look.outfit,coatLong=style===3
+ function joint(parent,x=0,y=0,z=0){
+   const j=new T.Group();j.position.set(x,y,z);parent.add(j);return j
+ }
+ function shape(parent,make){
+   transform=m4();layer(0,0);make()
+   if(!batches.solid.length)return
+   batches.solid.pieces=null
+   const g=geometry(batches.solid),model=new T.Mesh(g,mat)
+   allGeo.push(g);parent.add(model)
+ }
+ const oval=(x,y,z,a,b,d,c,rz=0,rx=0,ry=0,k=18,seg=20)=>ball(x,y,z,a,b,d,c,k,seg,rx,ry,rz)
+ const ribbon=(pts,r,c,k=17)=>cable(pts,r,c,k,max(8,pts.length*3))
+ const bulb=(x,y,z,a,b,d,c)=>oval(x,y,z,a,b,d,c,0,0,0,7,12)
+ const body=joint(root,0,.538,0),chest=joint(body),head=joint(chest,0,.819,0)
+ const eyes=joint(head,0,-.018,.322),tresses=joint(head),sides=[-1,1],legs=[],arms=[]
+ // The hips, knees and ankles each have their own axes. Low-cut trainers
+ // keep a separate sole aligned to the pavement as the knee bends.
+ for(let j of sides){
+  const thigh=joint(body,j*.105,0,0),shin=joint(thigh,0,-.243,0),shoe=joint(shin,0,-.228,0)
+  legs.push({sign:j,thigh,shin,shoe})
+  const trouser=style===2?'#424a68':denim
+  shape(thigh,()=>{
+    cyl(0,-.092,0,.088,.252,trouser,17,15,0,0,0,1.17)
+    oval(0,-.212,0,.091,.101,.091,trouser)
+    if(style===4)oval(0,-.219,0,.084,.081,.088,'#4d4359')
+  })
+  shape(shin,()=>{
+   const lower=style===4?'#4d4359':trouser
+   cyl(0,-.101,0,.071,.206,lower,17,15,0,0,0,1.215)
+   cyl(0,-.156,0,.084,.048,style===4?sole:'#536681',17,14)
+   cyl(0,-.207,0,.062,.074,sole,17,14)
+   cyl(0,-.187,0,.064,.016,boot,17,14)
+  })
+  shape(shoe,()=>{
+   roundBox(0,-.031,.043,.176,.061,.301,.026,sole,18)
+   roundBox(0,.008,.038,.168,.099,.286,.045,boot,18)
+   oval(0,.023,.016,.083,.076,.089,boot)
+   oval(0,.014,.129,.082,.04,.065,sole)
+   for(let k=0;k<2;k++)line([-.044,.082-k*.012,.058+k*.027],[.044,.082-k*.012,.058+k*.027],.0086,sole,18,6)
+   box(.085*j,.028,.013,.008,.025,.093,sole,18,0,0,0)
+  })
+ }
+ function pip(x,y,z,r=.013,col=gold){bulb(x,y,z,r,r,.012,col)}
+ shape(chest,()=>{
+  oval(0,.042,0,.209,.122,.151,style===4?'#4d4359':denim)
+  cyl(0,.555,0,.119,.149,skin,18,20)
+  const vest=style===2||style===4?sole:fabric
+  oval(0,.405,0,.24,.128,.179,vest)
+  local(0,.233,0,0,()=>{
+    const c=new T.CylinderGeometry(.218,.253,.364,26)
+    mesh(c,vest,0,0,0,1,1,.803,18);c.dispose()
+  })
+  function band(y,r,h,color,k=.813){let g=new T.CylinderGeometry(r,r+.003,h,28);mesh(g,color,0,y,0,1,1,k,17);g.dispose()}
+  if(style<=1){
+    band(.066,.25,.058,shade)
+    band(.08,.255,.013,hi)
+    if(style===0){
+     line([0,.087,.212],[0,.438,.171],.012,'#805433',14,8)
+     for(let k=0;k<3;k++)pip(0,.157+.104*k,.207-k*.011,.012,sole)
+     for(let d of sides){
+      line([d*.086,.148,.196],[d*.188,.233,.124],.021,shade,14,8)
+      line([d*.088,.153,.203],[d*.188,.24,.133],.012,hi,18,8)
+     }
+     pip(-.107,.342,.159,.052,'#2f5362');pip(-.107,.342,.169,.039,sole)
+     pip(-.095,.351,.174,.029,'#2f5362')
+    }else{
+     roundBox(0,.185,.171,.293,.117,.075,.031,shade,17)
+     line([-.112,.241,.194],[.112,.241,.194],.014,hi,18,8)
+     for(let d of sides){
+      ribbon([[.049*d,.448,.176],[.064*d,.39,.187],[.057*d,.314,.199]],.009,sole)
+      bulb(.058*d,.309,.201,.016,.021,.013,gold)
+     }
+     oval(0,.432,-.138,.283,.161,.172,shade)
+     oval(0,.487,-.156,.302,.121,.169,fabric)
+    }
+  }else if(style===2){
+    band(.072,.253,.119,fabric)
+    roundBox(0,.233,.162,.307,.299,.072,.027,fabric,17)
+    for(let j of sides){
+     ribbon([[j*.126,.339,.18],[j*.141,.468,.125],[j*.159,.506,0],[j*.139,.457,-.143],[j*.119,.213,-.165]],.033,fabric)
+     pip(j*.121,.341,.202,.021)
+    }
+    roundBox(0,.233,.196,.169,.103,.022,.012,shade,17)
+    box(0,.275,.213,.164,.014,.01,hi,17)
+    pip(0,.249,.215,.011,sole)
+  }else if(style===3){
+    const a=new T.CylinderGeometry(.237,.304,.294,25);mesh(a,fabric,0,.031,.001,1,1,.795,17);a.dispose()
+    band(.19,.246,.051,shade)
+    box(0,.186,.204,.082,.054,.018,gold,7)
+    for(let j of sides){
+      line([j*.137,.454,.147],[j*.061,.302,.187],.044,hi,17,7)
+      for(let i=0;i<3;i++)pip(j*.054,.031+.105*i,.22-.018*i,.017,'#643a34')
+    }
+  }else{
+    for(let d of sides)ribbon([[d*.142,.44,.13],[d*.107,.326,.17],[d*.105,.213,.181]],.036,fabric)
+    const a=new T.CylinderGeometry(.231,.327,.327,24);mesh(a,fabric,0,.022,0,1,1,.829,17);a.dispose()
+    for(let k=-8;k<=8;k++){
+     const a=k*.368
+     line([sin(a)*.235,.164,cos(a)*.191],[sin(a)*.328,-.142,cos(a)*.269],.009,shade,17,6)
+    }
+    band(.207,.242,.067,shade);band(-.096,.32,.018,sole,.834)
+    pip(0,.216,.204,.026,gold)
+  }
+  if(pack){
+   const leather='#81452b',green=look.cloth===1?'#a85437':'#235a61'
+   for(let s of sides){
+    ribbon([[s*.157,.129,-.232],[s*.234,.144,-.013],[s*.179,.319,.124],[s*.179,.474,.091],[s*.171,.513,-.078],[s*.133,.341,-.211]],.028,leather)
+    box(s*.18,.326,.139,.055,.041,.018,gold,7,0,s*.34)
+   }
+   roundBox(0,.215,-.227,.393,.431,.216,.063,green,17)
+   roundBox(0,.353,-.299,.409,.153,.139,.041,tint(green,1.11,.026),18)
+   roundBox(0,.113,-.327,.333,.173,.101,.037,leather,18)
+   for(let s of sides){
+    roundBox(s*.114,.244,-.364,.046,.246,.034,.013,'#b86639',18)
+    box(s*.114,.221,-.385,.056,.053,.012,gold,7)
+   }
+   oval(0,.356,-.379,.046,.043,.008,sole)
+   oval(-.01,.366,-.386,.032,.029,.005,green)
+  }
+  if(scarf){
+   for(let i=0;i<2;i++)oval(0,.463+.066*i,0,.291-.013*i,.081,.238,i?capCol:tint(capCol,.889),i?-.084:.066)
+   oval(.083,.465,.22,.079,.074,.061,capCol)
+   roundBox(.106,.35,.219,.092,.222,.038,.017,capCol,17,0,0,.189)
+   for(let k=0;k<2;k++)box(.119,.269+.025*k,.241,.093,.012,.01,sole,17,0,0,.192)
+  }else oval(0,.496,0,.181,.049,.158,style===1?hi:shade)
+ })
+ for(const j of sides){
+   const shoulder=joint(chest,.204*j,.405,0),elbow=joint(shoulder,0,-.216,0),palm=joint(elbow,0,-.18,0)
+   arms.push({sign:j,shoulder,elbow,palm})
+   const textile=style===4||style===2?sole:fabric
+   shape(shoulder,()=>{
+    oval(0,-.06,0,.102,.154,.112,textile)
+    cyl(0,-.145,0,.091,.161,textile,18,16,0,0,0,1.087)
+    if(style===0){
+     for(let k=0;k<2;k++)cyl(0,-.106-k*.031,0,.104,.018,sole,17,16)
+    }
+   })
+   shape(elbow,()=>{
+    oval(0,-.015,0,.091,.098,.09,textile)
+    cyl(0,-.086,0,.078,.143,textile,18,16,0,0,0,1.148)
+    cyl(0,-.15,0,.081,.046,style===4?fabric:shade,18,16)
+    cyl(0,-.132,0,.084,.012,hi,17,16)
+   })
+   shape(palm,()=>{
+     oval(0,-.034,0,.073,.089,.078,skin)
+     oval(-j*.049,-.022,.04,.041,.049,.042,skin)
+   })
+ }
+
+ // Facial features sit on the rounded face; the lid group scales about eye level.
+ const cheek=tint(skin,.71)
+ cheek[0]=min(1,cheek[0]+.268);cheek[1]*=.811
+ const brow=tint(hair,.45),sideSkin=tint(skin,.887)
+ shape(head,()=>{
+   oval(0,.014,0,.365,.35,.337,skin,0,0,0,18,32)
+   for(let j of sides){
+    oval(j*.35,-.026,.005,.072,.089,.06,skin)
+    oval(j*.38,-.026,.041,.033,.048,.017,cheek,0,0,j*.647)
+    oval(j*.206,-.097,.256,.067,.027,.019,cheek,j*.135,.305,j*.625)
+    ribbon([[j*.088,.077,.321],[j*.132,.103,.309],[j*.184,.092,.278]],.013,brow)
+   }
+   oval(0,-.08,.326,.025,.027,.025,sideSkin)
+   ribbon([[-.048,-.136,.299],[-.021,-.15,.298],[.007,-.153,.297],[.036,-.143,.297],[.052,-.131,.298]],.01,lip)
+   if(glasses){
+    const rim='#322941'
+    for(let j of sides){
+      torus(j*.147,-.015,.343,.114,.0135,rim,14,0,j*.174,0,40)
+      ribbon([[j*.262,.009,.329],[j*.343,.02,.17],[j*.361,.036,.027]],.012,rim)
+      bulb(j*.264,-.003,.323,.014,.014,.016,gold)
+      ribbon([[j*.096,.067,.353],[j*.11,.075,.355],[j*.13,.082,.353]],.007,'#fffadf',1)
+    }
+    ribbon([[-.034,.003,.367],[0,.021,.369],[.034,.003,.367]],.012,rim)
+   }
+   // Scalp, shaped fringe, parting and side locks.
+   const crop=hairdo===4
+   oval(0,crop?.153:.172,-.05,crop?.373:.394,crop?.254:.311,crop?.329:.371,hair,0,0,0,18,28)
+   oval(0,.075,-.099,.367,.352,.302,hair,0,0,0,18,24)
+   for(let j of sides){
+    oval(j*.334,.097,.038,.067,crop?.109:.165,.127,hair,-j*.12,.285)
+    if(!crop)oval(j*.276,.182,.17,.097,.142,.117,hair,j*.294,.163)
+   }
+   if(hairdo===0||hairdo===2){
+     for(const [x,y,z,rx,ry,rz,tilt] of [
+       [-.218,.251,.238,.112,.164,.111,-.691],[-.097,.262,.289,.097,.176,.093,-.752],
+       [.046,.298,.296,.085,.144,.082,-.592],[.182,.283,.24,.119,.167,.113,.561],
+       [.267,.192,.166,.096,.136,.147,.318]]){
+       oval(x,y,z,rx,ry,rz,hair,tilt,.17)
+     }
+     if(hairdo===0){
+      oval(-.115,.411,-.053,.213,.096,.165,hair,.284)
+      oval(.117,.425,-.032,.203,.078,.167,hair,.406)
+      oval(.249,.31,-.042,.171,.083,.169,hair,.641)
+      oval(-.304,.229,-.158,.136,.067,.15,hair,-.317)
+      ribbon([[-.178,.36,.318],[-.135,.392,.302],[-.066,.423,.251]],.011,glint)
+     }
+   }else if(hairdo===1||hairdo===5){
+    for(let k=-3;k<=3;k++){
+     let a=k*.241
+     oval(.349*sin(a),.235+.017*abs(k),.321*cos(a),.081,.127+.017*cos(k*3.),.067,hair,.123*k,.32,a)
+    }
+    for(let j of sides){
+      oval(j*.341,.042,.077,.086,.244,.174,hair,j*.042,-.054)
+      oval(j*.31,-.086,-.117,.102,.171,.176,hair,j*.229)
+      if(hairdo===5)oval(j*.31,-.16,.111,.071,.25,.106,hair,j*.16,.019)
+    }
+   }else if(hairdo===3){
+     for(let k=0;k<15;k++){
+       let a=k*tau/15,d=.314+.021*sin(6*a)
+       oval(sin(a)*d,.216+.044*sin(a*2.6),cos(a)*d-.02,.123,.127+.034*cos(k*4.71),.139,hair,k)
+     }
+     for(let k=0;k<9;k++)oval(.206*cos(k*2.4),.37+.016*sin(k*3.3),.182*sin(k*2.4),.162,.147,.146,hair)
+   }else{
+     for(let k=-3;k<=3;k++)oval(k*.079,.281-.014*abs(k),.213-.01*k*k,.078,.079,.091,hair,k*.176)
+   }
+   if(cap){
+     oval(0,.363,-.025,.462,.176,.423,capCol,.119,-.081,0,18,28)
+     oval(-.025,.445,-.036,.418,.148,.362,capCol,.09,-.129)
+     cyl(-.055,.607,-.055,.026,.092,'#813332',17,12,0,0,.133)
+     bulb(.218,.381,.339,.038,.039,.017,gold)
+     bulb(.218,.381,.349,.022,.022,.014,'#ffe98e')
+   }
+   if(phones){
+     const r=cap?.488:.433
+     for(let j of sides){
+      oval(j*.403,-.017,-.014,.095,.17,.151,'#29283d')
+      oval(j*.469,-.011,-.016,.056,.146,.129,shade)
+      oval(j*.497,-.005,-.016,.042,.109,.098,hi)
+      oval(j*.525,-.005,-.016,.02,.06,.061,denim)
+     }
+     const arc=Array.from({length:16},(_,i)=>[r*cos(PI*i/15),(cap?.595:crop?.411:.479)*sin(PI*i/15),-.026])
+     ribbon(arc,.038,ink)
+     ribbon(arc.map(p=>[p[0],p[1]+.012,p[2]+.017]),.029,shade)
+   }
+ })
+ shape(eyes,()=>{
+   for(let j of sides){
+     oval(j*.142,.0,-.016,.036,.059,.024,'#292333',0,0,j*.31,1)
+     oval(j*.142,-.012,-.013,.025,.033,.021,'#513638',0,0,j*.31,1,14)
+     oval(j*.142-.009,.02,.007,.011,.014,.008,'#fff8da',0,0,0,1,12)
+     oval(j*.147,-.026,.009,.006,.007,.005,'#e9aa68',0,0,0,1,10)
+   }
+ })
+ tresses.position.set(0,.192,-.306)
+ if(hairdo===2||hairdo===5)shape(tresses,()=>{
+   if(hairdo===2){
+     oval(0,.05,-.016,.135,.115,.13,capCol)
+     oval(0,.006,-.112,.177,.189,.162,hair)
+     oval(0,-.192,-.173,.18,.251,.165,hair,0,.116)
+     oval(0,-.389,-.154,.141,.161,.131,hair,0,-.408)
+   }else for(let i=-3;i<4;i++)oval(i*.089,-.257,.036+.011*i*i,.124,.349-.009*abs(i),.141,hair,i*.064,.027)
+ })
+ // A transparent umbrella keeps the head visible even from the high camera.
+ const canopy=joint(root,-.33,1.814,.189)
+ if(umbrella){
+  const v=[],ix=[]
+  const half=(a,s)=>[.878*s*sin(a),.329*(1-s*s),.878*s*cos(a)]
+  shape(canopy,()=>{
+   cyl(0,-.461,0,.014,1.692,'#406282',7,10)
+   bulb(0,.377,0,.041,.045,.041,boot)
+   ribbon([[0,-1.14,0],[0,-1.316,0],[-.044,-1.37,0],[-.111,-1.34,0],[-.123,-1.294,0]],.024,boot)
+   for(let i=0;i<12;i++){
+    const a=i*tau/12
+    ribbon([0,.33,.667,1].map(t=>half(a,t)),.007,'#e0fcff',7)
+    ribbon([half(a,1),half(a+PI/12,.966),half(a+PI/6,1)],.017,i%2?fabric:sole,7)
+    bulb(...half(a,1),.027,.027,.027,shade)
+    for(let k=0;k<4;k++){
+      const b=v.length/3
+      for(let t of [k/4,(k+1)/4])for(let p of [a,a+PI/6])v.push(...half(p,t))
+      ix.push(b,b+2,b+3,b,b+3,b+1)
+    }
+   }
+  })
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals()
+  const m=new T.ShaderMaterial({transparent:true,side:T.DoubleSide,depthWrite:false,
+    vertexShader:`varying vec3 nn;varying vec3 p;void main(){vec4 v=modelViewMatrix*vec4(position,1.);p=position;nn=normalMatrix*normal;gl_Position=projectionMatrix*v;}`,
+    fragmentShader:`varying vec3 nn;varying vec3 p;void main(){
+     float side=pow(1.-abs(normalize(nn).z),2.);
+     float bead=step(.994,fract(sin(dot(floor(p.xz*87.),vec2(12.72,59.173)))*924.53));
+     gl_FragColor=vec4(mix(vec3(.48,.85,.97),vec3(1.,.95,.75),bead),.145+.29*side+bead*.5);}`})
+  m.forceSinglePass=true;allMat.push(m);allGeo.push(g)
+  let top=new T.Mesh(g,m);top.renderOrder=3;canopy.add(top)
+ }
+ const smudge=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{mirrorView:shared.uReverse},
+   vertexShader:`varying vec2 st;void main(){st=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`varying vec2 st;uniform float mirrorView;void main(){float d=dot(st,st);if(mirrorView>.5||d>1.)discard;gl_FragColor=vec4(.024,.029,.061,.67*exp(-3.79*d)*(1.-smoothstep(.73,1.,d)));}`})
+ allMat.push(smudge)
+ const shadowBlob=new T.Mesh(unitPlane,smudge)
+ shadowBlob.rotation.x=-H;shadowBlob.position.y=.015;shadowBlob.scale.set(1.262,.805,1);root.add(shadowBlob)
+ const joints={body,chest,head,eyes,tresses,arms,legs,canopy,umbrella,mat,shadowBlob}
+ transform=oldTransform;seed=startSeed;phase=oldPhase;flags=oldFlags;coat=oldCoat;offset=oldOffset;count=oldCount
+ geomCache.clear()
+ return {root,...joints,dispose(){
+  root.removeFromParent()
+  for(const g of allGeo)g.dispose()
+  for(const m of allMat)m.dispose()
+ }}
+}
+
+// One cycle covers the same distance on the ground as the two planted feet.
+// The pelvis drops at heel strike. In the swing half, solve a two-link knee
+// against a lifted ankle target and counter-rotate the shoe to keep it level.
+function poseCitizen(p,time,phase,moving,stride,gesture,turn=0){
+ const {body,chest,head,eyes,tresses,arms,legs,umbrella,canopy}=p
+ const spring=sin(time*2.63),nod=sin(phase*2-H),rest=1-moving
+ const hip=.528+rest*(.007*spring)+moving*(-.024+.022*nod-.026*stride)
+ body.position.set(.021*sin(phase)*moving,hip,0)
+ chest.rotation.set(.039*moving+.014*spring,.108*cos(phase)*moving,.024*sin(phase)*moving+.019*rest*spring+.052*gesture,'YXZ')
+ head.rotation.set(-.013+.021*sin(time*2.15)-.034*moving,.117*sin(time*1.38)*rest-.138*cos(phase)*moving+turn,-.031*cos(phase)*moving+.075*gesture,'YXZ')
+ const blink=time%4.83,close=max(1-smooth(abs(blink-1.23)*11.2),1-smooth(abs(blink-4.37)*13.6))
+ eyes.scale.y=1-.938*close
+ tresses.rotation.x=.069+moving*(.068+.137*sin(phase*2-.5))
+ tresses.rotation.z=.184*sin(phase+.31)*moving
+ for(let j=0;j<2;j++){
+   const {sign,thigh,shin,shoe}=legs[j],f=(phase/tau+j*.5)%1,fly=clamp(2*f-1)
+   const travelZ=(.223+.031*stride)*moving*(f<=.5?1-4*f:-cos(fly*PI))
+   const stepLift=sin(fly*PI)**1.38*moving
+   const y=hip-(.066+(.112+.028*stride)*stepLift)
+   const d=clamp(Math.hypot(y,travelZ),.141,.4705)
+   const upper=.243,lower=.228
+   const a=Math.atan2(travelZ,y)+Math.acos(clamp((d*d+upper*upper-lower*lower)/(2*d*upper),-1,1))
+   const bend=Math.acos(clamp((d*d-upper*upper-lower*lower)/(2*upper*lower),-1,1))
+   thigh.rotation.x=-a;shin.rotation.x=bend;shoe.rotation.x=a-bend+.346*stepLift*cos(fly*PI+.25)
+   shoe.rotation.y=sign*.065
+   const arm=arms[j]
+   const wave=j===1?gesture:0,carry=umbrella&&j===0
+   const sw=-sign*cos(phase)*moving
+   arm.shoulder.rotation.order='ZXY'
+   arm.shoulder.rotation.z=sign*((carry?.426:.214)+.017*spring+wave*(1.928+.201*sin(13*time)))
+   arm.shoulder.rotation.x=carry?-.184:-.021+.512*sw-.271*wave
+   arm.elbow.rotation.x=carry?-1.608:-.222-moving*.281-.409*wave
+   arm.elbow.rotation.z=sign*wave*(.614+.261*sin(13*time+.64))
+   arm.palm.rotation.z=wave*.357*sin(time*13+.71)
+ }
+ if(umbrella){
+   const grip=arms[0].palm.localToWorld(V(-.012,-.025,.006))
+   p.root.worldToLocal(grip)
+   canopy.rotation.z=.037+.036*sin(phase)*moving
+   canopy.rotation.x=.252+.021*nod*moving
+   canopy.position.copy(grip).add(V(0,1.219,0).applyQuaternion(canopy.quaternion))
+ }
+ p.mat.uniforms.lightPos.value.copy(p.root.position)
+ p.mat.uniforms.inside.value=+fitting
+}
+
+// The walking pose has its own camera and key bindings. Cues for the town,
+// trains and interiors keep their normal controls once the resident leaves.
+const feet={
+ x:.44,z:3.174,y:sideY,theta:.09,turn:.09,cycle:0,gait:0,speed:0,vx:0,vz:0,mode:0,clock:0,
+ wave:-99,place:0,returnAt:-1,blend:0,cameraX:.44,cameraY:sideY,cameraZ:3.174,wasEntering:false
+}
+const arrows=new Set(),pad={id:null,x:0,y:0}
+const moveCodes=['KeyA','KeyD','KeyW','KeyS','ArrowDown','ArrowUp','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']
+const walkViews=[[.141,.342,1,0,1.124,0,3.206,1.487],[.164,.246,1,0,1.037,0,1.869,.974],[.155,.79,1,0,1.321,0,7.659,3.61]]
+const walkPlaceLabels=['逛小店','吃拉面','逛花店','进车站','去参拜','喝咖啡','看锦鲤','看电影']
+function resetInput(stop=true){
+ arrows.clear()
+ if(stop){feet.vx=feet.vz=0;feet.gait=0}
+ pad.id=null;pad.x=pad.y=0
+ const handle=byID('knob')
+ if(handle)handle.style.transform=''
+ byID('joy')?.classList.remove('held')
+}
+function syncTripURL(){
+ if(location.protocol==='file:'||staticPose)return
+ try{
+  const url=new URL(location.href)
+  if(mode==='walk'||feet.returnAt>=0){
+    url.searchParams.set('walk','1')
+    if(expanded)url.searchParams.set('blocks','8')
+    for(const s of ['view','roof','split','ride','zoom','el','az','train','closet'])url.searchParams.delete(s)
+  }else{
+    url.searchParams.delete('walk')
+    url.searchParams.delete('closet')
+  }
+  if(url.href!==location.href)history.replaceState(null,'',url)
+ }catch{}
+}
+function renewCitizen(look,parent=scene){
+ if(walker)walker.dispose()
+ walker=buildCitizen(look)
+ parent.add(walker.root)
+}
+function homeStreet(focus=true){
+ resetInput()
+ Object.assign(feet,{x:.44,z:3.174,y:sideY,cameraX:.44,cameraZ:3.174,cameraY:sideY,theta:.105,turn:.105,mode:0,place:0,wave:-99,cycle:0,speed:0})
+ if(focus){frameTo('walk');refresh=true;updateUI();toast('回到甫の小店门口')}
+}
+function startStroll(snap=false,resume=false){
+ if(fitting)return
+ intent();riding=false;modeAfter=null;railWait=-1;splitView=false;paused=false
+ if(!walker)renewCitizen(myLook)
+ for(let s of shoePrints)s.userData.since=-9
+ preparePaths()
+ if(!resume||!streetOpen(feet.x,feet.z))homeStreet(false)
+ if(scatter>.01){scatter=0;expansion=+expanded}
+ feet.returnAt=-1;feet.wasEntering=true
+ selection=-1;openRoof=false;canID=-1;turnGoal=0
+ if(resume&&feet.lastView){aim=feet.lastView.slice();mode='walk'}
+ else frameTo('walk',snap)
+ if(snap){
+   solo=0;soloIndex=-1;roof=0;scatter=0;air=1;rideMix=0;feet.blend=1
+   splitView=false;expansion=+expanded
+ }
+ walker.root.visible=true;feet.place=walkingPlace(feet.x,feet.z)
+ refresh=true;updateUI();syncTripURL()
+ if(!snap)canvas.focus({preventScroll:true})
+}
+function stopStroll(){
+ resetInput();feet.returnAt=-1
+ if(fitting)closeFitting(false)
+ visit(-1,true)
+}
+function enterStreetShop(i=feet.place,special=''){
+ if(i<0||i>=cellCount()||fitting)return
+ resetInput();feet.returnAt=i;feet.lastView=aim.slice()
+ if(i===0)openUntil=anim+3.82
+ const destination=special||['','soup','','','wish','latte','pond','movie'][i]
+ visit(i,i!==3,destination)
+}
+function chooseView(){
+ feet.mode=(feet.mode+1)%walkViews.length
+ const old=aim[0];frameTo('walk');aim[0]=old;refresh=true;updateUI()
+ toast(['街景视角','近看市民','俯瞰街道'][feet.mode],1100)
+}
+function waveHello(){
+ if(paused){paused=false;updateUI()}
+ feet.wave=feet.clock
+ if(!feet.gait){feet.turn=angleNear(az,feet.theta)}
+ refresh=true
+}
+function strollKey(e){
+ if(fitting){
+  if(e.code==='Escape'){e.preventDefault();closeFitting(false)}
+  else if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();turnModel(e.code==='ArrowLeft'?-1:1)}
+  return true
+ }
+ if(mode!=='walk'){
+  if(e.code==='KeyG'&&!e.repeat&&selection===-1&&!touring&&!riding){e.preventDefault();startStroll();return true}
+  return false
+ }
+ if(moveCodes.includes(e.code)){
+  e.preventDefault();arrows.add(e.code)
+  if(!e.repeat){intent();if(paused){paused=false;updateUI()}}
+  return true
+ }
+ if(e.code==='Tab'||(e.code==='Space'||e.code==='Enter')&&e.target.tagName==='BUTTON')return true
+ if(e.repeat){if(e.code==='Space')e.preventDefault();return true}
+ if(e.code==='Escape'){hideUI?immersion():stopStroll()}
+ else if(e.code==='KeyH')immersion()
+ else if(e.code==='KeyR'||e.code==='Home')homeStreet()
+ else if(e.code==='KeyC')openFitting()
+ else if(e.code==='KeyE'||e.code==='Enter')enterStreetShop()
+ else if(e.code==='KeyF')enterStreetShop(0,'figure')
+ else if(e.code==='KeyL')toggleSky()
+ else if(e.code==='KeyP')toggleRain()
+ else if(e.code==='KeyV')chooseView()
+ else if(e.code==='KeyM')requestTrip()
+ else if(e.code==='Space'){e.preventDefault();waveHello()}
+ else if(e.key==='+'||e.key==='=')wheelZoom(1.17)
+ else if(e.key==='-')wheelZoom(.872)
+ else if(e.key==='?')help(true)
+ return true
+}
+function connectStick(){
+ const joystick=byID('joy')
+ function track(e){
+   if(pad.id!==e.pointerId)return
+   const r=joystick.getBoundingClientRect()
+   let x=(e.clientX-r.left-r.width*.5)/(r.width*.318),y=(e.clientY-r.top-r.height*.5)/(r.height*.318)
+   const len=Math.hypot(x,y)
+   if(len>1){x/=len;y/=len}
+   const a=travel(len,.106,1)/max(.0001,min(1,len))
+   pad.x=x*a;pad.y=y*a
+   byID('knob').style.transform='translate('+x*r.width*.318+'px,'+y*r.height*.318+'px)'
+ }
+ joystick.onpointerdown=e=>{
+   if(pad.id!==null||mode!=='walk'||fitting)return
+   e.preventDefault()
+   if(paused){paused=false;updateUI()}
+   intent();pad.id=e.pointerId;joystick.setPointerCapture(e.pointerId)
+   joystick.classList.add('held');track(e)
+ }
+ joystick.onpointermove=track
+ joystick.onpointerup=joystick.onpointercancel=joystick.onlostpointercapture=e=>{
+   if(e.pointerId===pad.id)resetInput(false)
+ }
+ joystick.oncontextmenu=e=>e.preventDefault()
+ addEventListener('keyup',e=>arrows.delete(e.code))
+ addEventListener('blur',()=>resetInput())
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInput()})
+}
+function walkStep(dt){
+ const active=mode==='walk'
+ if(!walker)return false
+ const f=feet
+ shared.uStroll.value.w=0
+ const old=f.blend
+ f.blend=staticPose||reduced?+active:ease(f.blend,+active,dt,6.88,.0004)
+ walker.root.visible=active||f.blend>.327&&selection<0
+ if(old!==f.blend)refresh=true
+ if(!active)return false
+ const held=(k1,k2)=>+(arrows.has(k1)||arrows.has(k2))
+ const allowed=!paused&&!showHelp
+ const sx=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft')+pad.x
+ const sy=held('KeyS','ArrowDown')-held('KeyW','ArrowUp')+pad.y
+ const mag=Math.hypot(sx,sy)
+ const speed=allowed?(held('ShiftLeft','ShiftRight')?3.576:2.038)/max(mag,1):0
+ const a=az
+ let ux=(sx*cos(a)+sy*sin(a))*speed,uz=(-sx*sin(a)+sy*cos(a))*speed
+ if(mag>.023&&allowed){
+   f.turn=angleNear(Math.atan2(ux,uz),f.theta)
+   f.wave=-99
+ }
+ if(allowed){
+  if(!reduced||mag>.01||f.wave>f.clock-2.18)f.clock+=dt
+  const n=max(1,ceil(dt*64)),step=dt/n
+  for(let k=0;k<n;k++){
+   const damp=1-Math.exp(-step*(mag>.01?19.8:31.86))
+   f.vx+=(ux-f.vx)*damp;f.vz+=(uz-f.vz)*damp
+   if(mag<.001&&Math.hypot(f.vx,f.vz)<.031)f.vx=f.vz=0
+   const [dx,dz]=strollSweep(f,f.vx*step,f.vz*step)
+   const d=Math.hypot(dx,dz)
+   f.speed=ease(f.speed,step>0?d/step:0,step,18)
+   const stride=clamp((f.speed-2.047)/1.51)
+   const prevFoot=f.cycle<PI
+   f.cycle=(f.cycle+tau*d/(.892+.124*stride))%tau
+   if((f.cycle<PI)!==prevFoot)wetFootstep(prevFoot?1:-1)
+   f.gait=ease(f.gait,travel(f.speed,.053,.791),step,21,.0008)
+   f.theta=ease(f.theta,angleNear(f.turn,f.theta),step,15.728)
+   f.y=streetHeight(f.x,f.z)
+   f.cameraX=ease(f.cameraX,f.x,step,12.15,.0007)
+   f.cameraZ=ease(f.cameraZ,f.z,step,12.15,.0007)
+   f.cameraY=ease(f.cameraY,f.y,step,7.45,.0007)
+  }
+ }
+ const next=walkingPlace(f.x,f.z)
+ if(next!==f.place){f.place=next;updateStreetLabels()}
+ const hello=f.clock-f.wave,wave=travel(hello,0,.315)*(1-travel(hello,1.49,1.965))
+ const root=walker.root
+ root.position.set(f.x,f.y+.008,f.z);root.rotation.y=f.theta
+ shared.uStroll.value.set(f.x,f.y+.918,f.z,+(f.blend>.63))
+ const tune=.185*sin(f.clock*.858)*(.98-f.gait*.95)*(1-wave)
+ poseCitizen(walker,f.clock,f.cycle,f.gait,clamp((f.speed-2.047)/1.51),wave,tune)
+ const slopeX=(streetHeight(f.x+.114,f.z)-streetHeight(f.x-.114,f.z))/.228
+ const slopeZ=(streetHeight(f.x,f.z+.114)-streetHeight(f.x,f.z-.114))/.228
+ walker.shadowBlob.quaternion.setFromUnitVectors(V(0,0,1),V(-slopeX,1,-slopeZ).normalize().applyAxisAngle(V(0,1,0),-f.theta))
+ if(f.place===0&&abs(f.x-.46)<1.09&&f.z<2.9)openUntil=anim+1.7
+ return allowed&&(!reduced||f.gait>.002||mag>.01||hello<2.1)
+}
+
+// Raise the boom over the next roof without changing the screen-relative heading.
+const sightBoxes=[
+ [-5.75,-5.82,3.95,1.82,4.15],[-3.84,-5.78,5.86,2.174,5.49],[-5.97,-3.041,2.509,2.295,4.414],
+ [-3.83,-2.184,6.748,4.041,3.55],[-5.67,-6.799,2.673,-.616,5.84],[-3.432,-5.8,5.76,2.001,5.469],
+ [-6.8,-2.439,3.682,-.59,2.434],[-3.28,-3.421,5.951,3.071,4.72]
+]
+let boomAngle=null
+function walkAngle(a,b,dt){
+ const f=feet,x=f.cameraX,z=f.cameraZ,u=sin(a),v=cos(a)
+ let angle=b
+ const test=(left,top,right,bottom,high,cap=1.158)=>{
+  let near=1e4
+  const lateral=.514
+  for(let offset of [-lateral,0,lateral]){
+   const ox=x+v*offset,oz=z-u*offset
+   const ex=(u>=0?left-ox:right-ox)/(u||.00001),fx=(u>=0?right-ox:left-ox)/(u||.00001)
+   const ez=(v>=0?top-oz:bottom-oz)/(v||.00001),fz=(v>=0?bottom-oz:top-oz)/(v||.00001)
+   const from=max(ex,ez,.18),to=min(fx,fz)
+   if(from<to)near=min(near,from)
+  }
+  if(near>10.32)return
+  const tilt=Math.atan2(high-f.cameraY-.18,near)-.018
+  angle=max(angle,min(cap,tilt)*(1-travel(near,8.3,10.32)))
+ }
+ for(let i=0;i<cellCount();i++){
+   const {x:s,z:r}=blocks[i].origin,q=sightBoxes[i]
+   const e=i===3&&x>11.218&&x<23.45&&z>13.24&&z<20.7
+   if(i===3)blocks[3].u.uRoof.value=+e
+   if(e||i===6)continue
+   test(q[0]+s,q[1]+r,q[2]+s,q[3]+r,q[4])
+ }
+ test(17.096+train-4.44,20.83,17.096+train+4.44,23.01,3.36,.936)
+ if(boomAngle===null||staticPose||reduced)boomAngle=angle
+ else boomAngle=ease(boomAngle,angle,dt,angle>boomAngle?7.27:4.46,.00016)
+ return boomAngle
+}
+
+// Only submit street modules that intersect the viewing frustum or its wet
+// reflection. The tram is stored in the station module even at the far end.
+const walkFrustum=new T.Frustum(),walkProj=m4(),walkCube=new T.Box3()
+function cropStreet(view){
+ if(mode!=='walk'||feet.blend<.997||scatter>.003||solo>.003)return
+ walkFrustum.setFromProjectionMatrix(walkProj.multiplyMatrices(view.projectionMatrix,view.matrixWorldInverse))
+ for(let b of blocks){
+   const {x,z}=b.origin
+   walkCube.min.set(x-9.34,-.87,z-9.34);walkCube.max.set(x+9.34,9.48,z+9.34)
+   let show=walkFrustum.intersectsBox(walkCube)
+   if(!show&&b.i===3){
+    walkCube.min.set(train+12.06,.14,20.44)
+    walkCube.max.set(train+22.02,4.55,23.428)
+    show=walkFrustum.intersectsBox(walkCube)
+   }
+   b.root.visible=b.i<cellCount()&&show
+ }
+}
+const shoePrints=[]
+let printIndex=0
+function wetFootstep(side){
+ const f=feet
+ if(!rain||reduced||f.y>.198||f.gait<.42)return
+ if(!shoePrints.length){
+  const mat=new T.ShaderMaterial({
+    vertexShader:`varying vec2 p;void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 p;uniform float age;
+    void main(){
+     float d=length(p);
+     float a=1.-smoothstep(.01,.058,abs(d-age*.68-.212));
+     a+=.55*(1.-smoothstep(.012,.042,abs(d-age*.607-.104)));
+     float gleam=.59+.41*sin(p.x*19.+p.y*13.+age*4.);
+     float alpha=gleam*a*.47*(1.-smoothstep(.16,1.,age));
+     gl_FragColor=vec4(.81,.956,1.,alpha);
+    }`,
+    transparent:true,blending:T.AdditiveBlending,depthWrite:false,uniforms:{age:U(1)}
+  })
+  for(let i=0;i<4;i++){
+    const spot=new T.Mesh(unitPlane,i?mat.clone():mat)
+    spot.rotation.x=-H;spot.visible=false;spot.renderOrder=2
+    spot.scale.setScalar(.865);spot.userData.since=-9;scene.add(spot);shoePrints.push(spot)
+  }
+ }
+ const toe=shoePrints[printIndex++%4]
+ const dx=.215*sin(f.theta)+side*.105*cos(f.theta),dz=.215*cos(f.theta)-side*.105*sin(f.theta)
+ const y=streetHeight(f.x+dx,f.z+dz)
+ toe.position.set(f.x+dx,y+.023,f.z+dz);toe.userData.since=f.clock
+}
+function printVisibility(show){
+ for(let s of shoePrints){
+  const age=(feet.clock-s.userData.since)/.546
+  s.visible=show&&rain&&age>=0&&age<1
+  s.material.uniforms.age.value=age
+ }
 }
 
 // The counter figure is real geometry, rigidly seated on a turning wooden plinth.
@@ -5952,7 +7012,7 @@ function halos(root,uniforms){
 // Roads meet exactly at the half-cell boundary. One camera and reflection pass serve the entire street.
 const blocks=[]
 let triangles=0,shopGlass=null
-Object.assign(shared,{uDusk:U(0),uTown:U(new T.Vector4()),uRail:U(new T.Vector4()),uPet:U(new T.Vector4()),uCook:U(new T.Vector4()),uWalker:U(new T.Vector4())})
+Object.assign(shared,{uStroll:U(new T.Vector4(0,0,0,0)),uDusk:U(0),uTown:U(new T.Vector4()),uRail:U(new T.Vector4()),uPet:U(new T.Vector4()),uCook:U(new T.Vector4()),uWalker:U(new T.Vector4())})
 function moduleAt(i,gx,gz,build){
  const root=new T.Group(),sx=gx%2?-1:1,sz=gz?-1:1
  const origin=V(16*gx,0,16*gz)
@@ -5966,6 +7026,7 @@ function moduleAt(i,gx,gz,build){
  build()
  for(let [kind,arr] of Object.entries(batches)){
   if(!arr.length)continue
+  if(kind==='solid')townWalls(tile,arr)
   const geo=geometry(arr)
   triangles+=geo.index.count/3
   const opaque=kind==='solid'||kind==='ground'
@@ -6123,7 +7184,9 @@ function atmosphere(){
  if(shared.uBuild.value>5)paintSteam()
 }
 function draw(t,dt){
+ if(fitting){drawFitting(t,dt);return}
  const [signal,living]=townTime(t,dt)
+ const walking=walkStep(dt)
  const focus=computeCamera(dt),u=shared
  u.uHaze.value=clamp((fit*min(1,aspect)-.46)/1.12)
  finish.uniforms.glow.value=.129+.13*u.uHaze.value-.046*evening
@@ -6137,7 +7200,7 @@ function draw(t,dt){
  const serve=refreshCan||(canID>=0&&prevTime-dropTime<1.21)
  refreshCan=false
  const shift=abs(trainDoor-lastCab)>.0001
- const redraw=skyMotion||staticPose||replayFrom>=0||serve||moved||shift||living||duringLast||door!==prevDoor||roof!==prevRoof||signal!==prevSignal||turnAngle!==prevTurn
+ const redraw=walking||skyMotion||staticPose||replayFrom>=0||serve||moved||shift||living||duringLast||door!==prevDoor||roof!==prevRoof||signal!==prevSignal||turnAngle!==prevTurn
  duringLast=living;lastCab=trainDoor
  if(!redraw&&haveFrame){
   if(!validStill){
@@ -6153,11 +7216,11 @@ function draw(t,dt){
   reflected.copy(camera);reflected.position.y*=-1;reflected.up.set(0,-1,0)
   reflected.lookAt(focus.x,-focus.y,focus.z);reflected.updateMatrixWorld()
   u.uMirrorMatrix.value.multiplyMatrices(reflected.projectionMatrix,reflected.matrixWorldInverse)
-  u.uReverse.value=1;u.uMirror.value=null;roadsShow(false);detail(2)
+  u.uReverse.value=1;u.uMirror.value=null;roadsShow(false);printVisibility(false);cropStreet(reflected);detail(2)
   renderer.setRenderTarget(mirror);renderer.render(scene,reflected)
   u.uReverse.value=0;u.uMirror.value=mirror.texture
  }
- roadsShow(showStreet)
+ roadsShow(showStreet);cropStreet(camera);printVisibility(mode==='walk')
  prevCam.copy(camera.matrixWorld);prevFov=camera.fov;prevSignal=signal;refresh=false
  prevDoor=door;prevRoof=roof;prevTurn=turnAngle;prevTime=anim
  detail(fit*min(1,aspect)>12&&!staticPose?1:0)
@@ -6209,6 +7272,7 @@ function initTown(){
  if(options.has('still'))paused=true
  if(options.has('ride')){selection=-1;solo=0;soloIndex=-1;rideMix=1;riding=true;frameTo('ride',true)}
  setupUI();sizeScene();updateUI()
+ if(options.has('walk')||options.has('closet')){startStroll(true);if(options.has('closet'))openFitting()}
  addEventListener('resize',()=>{
    const vertical=aspect<.79
    sizeScene()
@@ -6218,6 +7282,9 @@ function initTown(){
 }
 
 const symbols={
+ person:'<circle cx="13" cy="4" r="2"/><path d="m6 13 1-4 5-2 4 5 4 1M12 8l-2 7-5 6m5-7 5 2 2 6"/>',
+ jacket:'<path d="M8 3c1 4 7 4 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5Z"/><path d="M12 6v15m2-11h1"/>',
+ pin:'<path d="M12 21s7.5-7 7.5-12a7.5 7.5 0 1 0-15 0c0 5 7.5 12 7.5 12Z"/><circle cx="12" cy="9" r="2.8"/>',
  bell:'<path d="M5 16h14l-2-4V8a5 5 0 00-10 0v4zM10 20q2 2 4 0M3 6l1-2m17 2-1-2"/>',
  cup:'<path d="M3 8h14v4a7 7 0 0 1-14 0zM17 9h2a3 3 0 0 1 0 6h-3M3 21h16M7 5 6 2m5 3-1-3"/>',
  fish:'<path d="M5 12C11 4 17 6 21 12c-4 6-10 8-16 0L2 8v8zM12 7l-2-3M13 16l-2 3M16 11h.1"/>',
@@ -6255,6 +7322,7 @@ function toast(text,ms=2050){
  toastClock=setTimeout(()=>n.classList.remove('show'),ms)
 }
 function help(on){
+ if(on)resetInput()
  showHelp=on;const panel=byID('help')
  if(on){panel.showModal();byID('close').focus()}else if(panel.open)panel.close()
 }
@@ -6290,7 +7358,7 @@ function uiButton(parent,icon,label,callback,classes='',title=label,active=undef
 }
 function setupUI(){
  document.body.classList.toggle('static',staticPose)
- setPicker()
+ setPicker();setupStroll()
  const map=byID('map'),places=byID('places')
  accents.forEach((c,i)=>{
    const s=document.createElement('i');s.style.setProperty('--c',c);map.appendChild(s)
@@ -6327,7 +7395,7 @@ function updateUI(){
  tool(dusk?'moon':'sun',dusk?'切回夜色（L）':'点亮暮色（L）',toggleSky,dusk)
  tool('rain',rain?'暂时停雨（P）':'下雨（P）',toggleRain,rain)
  tool(paused?'go':'pause',paused?'继续街景':'暂停街景',()=>{paused=!paused;if(paused)touring=spin=false;updateUI()},paused)
- tool('spin','环绕观看',()=>{const next=!spin;intent();spin=next;updateUI()},spin)
+ if(mode!=='walk')tool('spin','环绕观看',()=>{const next=!spin;intent();spin=next;updateUI()},spin)
  tool('hide','隐藏操作栏（H）',immersion)
  tool('help','操作说明（?）',()=>help(true))
  byID('sub').textContent=selection<0?'YŪNAGICHŌ':names[selection]
@@ -6347,11 +7415,13 @@ function updateUI(){
   add('tram','回站中',()=>{modeAfter=null;updateUI()}).disabled=true
   sep();add('close','取消',()=>{modeAfter=null;updateUI()})
   hint='电车停稳后切换场景'
+ }else if(mode==='walk'){hint=walkBar(add,sep)
  }else if(riding){hint=rideControls(add,sep)
  }else if(selection<0){
   add('town','街区',()=>layout(false),!splitView)
   add('split','分格',()=>layout(true),splitView)
   sep()
+  add('person','散步',()=>startStroll(),undefined,'compact accent')
   add('spin','手办',()=>visit(0,true,'figure'),undefined,'compact')
   if(!splitView){
    const running=tramState!=='park'||railWait>0
@@ -6426,9 +7496,12 @@ function updateUI(){
   }
  }
  byID('assist').textContent=hint
+ strollUpdate()
  if(prev&&fromKeys){const next=[...document.querySelectorAll('#dock button,#tools button')].find(b=>b.getAttribute('aria-label')===prev);next?.focus({preventScroll:true})}
 }
 function syncUI(){
+ if(fitting)return
+ streetMap()
  const marker=byID('markers')
  marker.hidden=expanded||riding||selection!==-1||solo>.04||touring||spin||replayFrom>=0||abs(az-angleNear(.142,az))>.28||abs(el-.748)>.17||abs(zoom-1)>.045||abs(pose[3])+abs(pose[5])>.32||!!modeAfter
   const rows=expanded&&aspect<.79&&selection===-1&&Ht>=620&&splitView&&scatter>.994&&solo<.04&&!touring&&!spin&&abs(az-angleNear(1.509,az))<.073&&abs(el-.921)<.09&&abs(zoom-1)<.025&&!modeAfter
@@ -6509,6 +7582,315 @@ function stationHint(){
  const at=closestStop(tripStart),to=closestStop(tripEnd)
  if(tramState!=='park')return stopNames[at]+'　  →　  '+stopNames[to]
  return stopNames[i]+'　·　下一站 '+stopNames[destination()]
+}
+
+function setupStroll(){
+ const extra=document.createElement('div')
+ extra.id='walkerUI'
+ extra.innerHTML='<div id="joy" role="group" aria-label="拖动摇杆走路"><i></i><i></i><i></i><i></i><span id="knob"></span></div><button id="walkMap" title="回到甫の小店门前（R）" aria-label="回到小店门前"><canvas id="townMini"></canvas></button><div id="address"><span id="mapBell">'+svg('pin')+'</span><span id="addressName"></span></div>'
+ byID('ui').appendChild(extra)
+ byID('walkMap').onclick=()=>homeStreet()
+ setupFitting();connectStick()
+}
+function walkBar(add,sep){
+ add('back','全景',stopStroll,undefined,'compact')
+ sep();add('jacket','换装',openFitting,undefined,'accent compact')
+ add('person','招手',waveHello,undefined,'compact')
+ add('eye','视角',chooseView,undefined,'compact')
+ const call=add('up','逛小店',()=>enterStreetShop(),undefined,'compact')
+ call.id='streetEnter'
+ updateStreetLabels()
+ return matchMedia('(pointer: coarse)').matches||small?'左手摇杆走路　·　右手拖动转向':'方向键 / WASD 走路　·　拖动环顾　·　Shift 快走　·　E 探店'
+}
+function updateStreetLabels(){
+ if(mode!=='walk')return
+ const i=feet.place,shop=byID('streetEnter')
+ if(shop){
+   shop.hidden=i<0
+   const s=walkPlaceLabels[i]||'看看'
+   if(shop.lastElementChild)shop.lastElementChild.textContent=s
+   shop.setAttribute('aria-label',s);shop.title=s+'（E）'
+ }
+ const room=i<0?(feet.x< -8?'二丁目':'一丁目')+' · '+(feet.z>18?'沿线步道':'中央通'):names[i]
+ byID('addressName').textContent=room
+ byID('mapBell').style.color=i<0?'#ffd481':accents[i]
+ byID('seal').textContent='散步'
+ byID('sub').textContent='YŪNAGICHŌ'
+}
+let lastMap=''
+function streetMap(){
+ if(mode!=='walk'||hideUI||fitting)return
+ const c=byID('townMini'),s=expanded?2.3:2.897
+ const bw=expanded?168:114,bh=expanded?90:112,pr=2
+ const key=[expanded,round(feet.x*17),round(feet.z*17),round(feet.theta*47),round(train*2),feet.place,round(az*40)].join('/')
+ if(key===lastMap)return
+ lastMap=key
+ if(c.width!==bw*pr||c.height!==bh*pr){c.width=bw*pr;c.height=bh*pr}
+ const g=c.getContext('2d')
+ g.setTransform(pr,0,0,pr,0,0)
+ g.clearRect(0,0,bw,bh)
+ const x0=expanded?-8:8
+ const X=x=>bw*.5+(x-x0)*s,Z=z=>bh*.5+(z-8)*s
+ function patch(x,y,w,h,r,color){
+  g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ }
+ for(let b of blocks.slice(0,cellCount())){
+  const i=b.i,u=b.origin.x,v=b.origin.z
+  const x=u+(i%2?-5: -7.95),z=v+(i%4>=2?-4.4:-7.89)
+  patch(X(x)+1,Z(z)+1,13*s-2,(i%4>=2?8.7:12.35)*s-2,3,'#394960')
+  const [a,t,r,d]=corners[i]
+  patch(X(u+a),Z(v+t),(r-a)*s,(d-t)*s,2.8,accents[i]+(i===feet.place?'de':'90'))
+ }
+ for(let x of expanded?[-24,8]:[8])for(let k of [-1,1]){
+  for(let j=-2;j<=2;j++){
+   patch(X(x+k*5.48)-2.22,Z(8+j*1.29),4.4,1,.3,'#91a4c9aa')
+   patch(X(x+j*.994),Z(8+k*5.465)-2.42,.9,4.89,.3,'#91a4c9aa')
+  }
+ }
+ patch(X(expanded?-40:-8),Z(21.923)-.7,(expanded?64:32)*s,1.445,1,'#7893ab')
+ patch(X(17.09+train)-4*s,Z(21.923)-2,8*s,4,1.58,'#98d6b8')
+ const x=X(feet.x),z=Z(feet.z)
+ g.save();g.translate(x,z)
+ g.save();g.rotate(-az)
+ g.beginPath();g.moveTo(0,0);g.lineTo(-8.5,-13);g.lineTo(8.5,-13);g.closePath();g.fillStyle='#fff1ae44';g.fill();g.restore()
+ g.shadowColor='#18223d';g.shadowBlur=5
+ g.beginPath();g.arc(0,0,4.03,0,tau);g.fillStyle='#ffda70';g.fill()
+ g.lineWidth=1.68;g.strokeStyle='#fffdf1';g.stroke()
+ g.shadowBlur=0;g.rotate(-feet.theta)
+ g.beginPath();g.moveTo(-2.45,5);g.lineTo(2.45,5);g.lineTo(0,8);g.fillStyle='#fff5b2';g.fill();g.restore()
+}
+function strollVisit(i){
+ if(mode==='walk'){
+  resetInput()
+  if(i<0||feet.returnAt!==i)feet.returnAt=-1
+ }else if(feet.returnAt>=0&&i!==feet.returnAt)feet.returnAt=-1
+}
+function strollUpdate(){
+ document.body.classList.toggle('walking',mode==='walk')
+ if(mode==='walk'){byID('stretch').hidden=true;byID('places').hidden=true}
+ if(feet.returnAt>=0&&selection===feet.returnAt&&mode!=='walk'&&cues.includes(mode)){
+   const b=byID('dock').querySelector('button')
+   if(b&&b.getAttribute('aria-label')==='全景'){
+     b.setAttribute('aria-label','回街上');b.title='回街上';b.lastElementChild.textContent='回街上'
+   }
+ }
+ if(feet.wasEntering){syncTripURL();if(mode!=='walk'&&feet.returnAt===-1)feet.wasEntering=false}
+}
+
+// The wardrobe reuses the actual articulated resident with its own small
+// portrait stage. Only the selected preset numbers ever touch localStorage.
+const wardrobe={room:null,tab:0,rot:0,goal:0,running:false,clock:0,start:null,rect:null,actorTime:0}
+const wearTitles=['外貌','穿搭','配饰']
+const fashionInk={
+ dice:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 8h.1m7.9 0h.1M12 12h.1M8 16h.1m7.9 0h.1" stroke-width="2.7"/>',
+ tick:'<path d="m5 12 4 4 10-10" stroke-width="2.4"/>',
+ profile:'<circle cx="12" cy="8.5" r="5"/><path d="M3 21c0-10 18-10 18 0M7 8c2 0 3-1 4-3 1 2 4 3 6 3"/>',
+ star:'<path d="M10 3c1 7 2 8 8 9-6 1-7 2-8 9-1-7-2-8-8-9 6-1 7-2 8-9M19 2v6m-3-3h6"/>',
+ left:'<path d="m9 4-5 4 5 4M5 8h10a6 6 0 0 1 0 12H8"/>',
+ right:'<path d="m15 4 5 4-5 4m4-4H9a6 6 0 0 0 0 12h7"/>',
+ glasses:'<circle cx="6" cy="14" r="4.4"/><circle cx="18" cy="14" r="4.4"/><path d="M10 13q2-2 4 0M2 14l2-9m18 9-2-9"/>',
+ bag:'<rect x="4" y="5" width="16" height="17" rx="5"/><path d="M9 5V2h6v3M8 20v-7h8v7M4 10h16m-9-1v2"/>',
+ scarf:'<path d="M5 5c0-4 14-4 14 0v4c0 4-14 4-14 0V5Zm0 0c2 3 12 3 14 0M7 11v9h5v-8m1 5 4 3 3-5-4-4M7 18h5"/>',
+ phones:'<path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="11" width="6" height="10" rx="3"/><rect x="16" y="11" width="6" height="10" rx="3"/>',
+ umbrella:'<path d="M2 12c0-11 20-11 20 0q-2-2-5 0-2-2-5 0-3-2-5 0-2-2-5 0ZM12 2v2m0 8v7a2.5 2.5 0 0 0 5 0m-10-7q0-6 5-8 5 2 5 8"/>',
+ cap:'<path d="M4 17Q-1 9 11 6q11-3 11 6 0 2-3 3M4 17l15-2v3L4 20Zm7-11 1-3"/>',
+ hoodie:'<path d="M8 7C7 0 17 0 16 7l5 3v10h-4V10v12H7V10v10H3V10Zm0 0 4 3 4-3M9 19l1-3h4l1 3"/>',
+ pants:'<path d="M7 3v5h10V3h-3v5m-4 0V3H7Zm0 5-2 13h5l2-6 2 6h5L17 8m-7 2h4v3h-4Z"/>',
+ coat:'<path d="m8 3-6 4 2 9h2l-1 5h14l-1-5h2l2-9-6-4-4 5-4-5Zm4 5v13M6 12h12"/>',
+ skirt:'<path d="M9 3H6L3 7l3 3 2-1v3l-5 7c4 3 14 3 18 0l-5-7V9l2 1 3-3-3-4h-3Q12 8 9 3Zm-1 9h8m-5 0-2 8m4-8 2 8"/>'
+}
+function drawMenuPart(k,items,defs,group){
+ const title=document.createElement('div');title.className='wearLabel'
+ const current=temporaryLook[k]
+ title.textContent=items
+ const options=document.createElement('div')
+ options.className='wearChoices '+k
+ options.setAttribute('aria-label',items);options.setAttribute('role','group')
+ const marker=document.createElement('small')
+ const color=Array.isArray(lookBook[k][0])
+ marker.textContent=color?lookBook[k][current][0]:k==='extras'?'可多选':''
+ title.appendChild(marker);group.append(title,options)
+ lookBook[k].forEach((label,i)=>{
+  const name=color?label[0]:label
+  let ele=document.createElement('button');ele.type='button';ele.dataset.choice=k+i
+  const active=k==='extras'?!!(current&(1<<i)):current===i
+  ele.setAttribute('aria-pressed',String(active));ele.setAttribute('aria-label',name);ele.title=name
+  if(color){
+    ele.style.setProperty('--paint',label[1])
+    ele.innerHTML='<i>'+svg('tick')+'</i>'
+    if([0,1].includes(i)&&k==='dye'||k==='complexion'&&i>2||k==='cloth'&&[1,2,3,6].includes(i))ele.className='dark'
+  }else{
+    ele.innerHTML=(defs?svg(defs[i]):'')+'<span>'+name+'</span>'
+    if(k==='extras')ele.innerHTML+='<i>'+svg('tick')+'</i>'
+  }
+  ele.onclick=()=>{
+    if(k==='extras')temporaryLook[k]^=1<<i
+    else temporaryLook[k]=i
+    wardrobe.goal=angleNear(k==='extras'&&i===1&&temporaryLook[k]&2?PI+.422:.209,wardrobe.rot)
+    syncDresser(true,ele.dataset.choice)
+  }
+  options.appendChild(ele)
+ })
+}
+function syncDresser(rebuild=true,focus=''){
+ const root=byID('wardFields')
+ const keyboard=!!document.activeElement?.matches(':focus-visible')
+ if(rebuild)renewCitizen(temporaryLook,wardrobe.room)
+ if(root.dataset.tab!==String(wardrobe.tab))root.scrollTop=0
+ const idx=wardrobe.tab
+ root.dataset.tab=idx
+ Array.from(byID('wearNav').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)))
+ root.replaceChildren()
+ if(idx===0){
+   drawMenuPart('hair','发型',null,root)
+   drawMenuPart('dye','发色',null,root)
+   drawMenuPart('complexion','肤色',null,root)
+ }else if(idx===1){
+   drawMenuPart('outfit','款式',['jacket','hoodie','pants','coat','skirt'],root)
+   drawMenuPart('cloth','衣服颜色',null,root)
+ }else drawMenuPart('extras','随身搭配',['glasses','bag','scarf','phones','umbrella','cap'],root)
+ if(focus&&keyboard)root.querySelector('[data-choice="'+focus+'"]')?.focus({preventScroll:true})
+ wardrobe.rect=null;wardrobe.done=false;refresh=true
+}
+function turnModel(dir){wardrobe.goal+=dir*PI*.532}
+function fittingMotion(){
+ const b=byID('testStep')
+ b.setAttribute('aria-pressed',String(wardrobe.running))
+ b.innerHTML=svg(wardrobe.running?'pause':'person')+(wardrobe.running?'站好':'试走')
+}
+function setupFitting(){
+ Object.assign(symbols,fashionInk)
+ const dialog=document.createElement('dialog')
+ dialog.id='dressing'
+ dialog.setAttribute('aria-labelledby','mirrorTitle')
+ dialog.innerHTML=`
+  <div id="portrait">
+   <div id="mirror" aria-label="拖动转身"></div>
+   <div id="wardTurn"><button id="lookLeft" aria-label="向左转身" class="circle">${svg('left')}</button><button id="testStep"></button><button class="circle" id="lookRight" aria-label="向右转身">${svg('right')}</button></div>
+  </div>
+  <section id="wardrobe">
+    <div id="wearHead"><h2 id="mirrorTitle">我的市民</h2><button id="cancelLook" aria-label="取消换装" class="circle">${svg('close')}</button></div>
+    <nav id="wearNav" aria-label="造型分类"></nav>
+    <div id="wardFields"></div>
+    <div id="wearSave"><button id="luckyLook" title="随机搭配">${svg('dice')}随机搭配</button><button id="saveLook">${svg('tick')}保存造型</button></div>
+  </section>`
+ document.body.appendChild(dialog)
+ for(const [i,text] of wearTitles.entries()){
+   uiButton(byID('wearNav'),['profile','jacket','star'][i],text,()=>{wardrobe.tab=i;syncDresser(false)},'',text,i===0,false)
+ }
+ byID('luckyLook').onclick=()=>{
+   for(const k of ['hair','dye','complexion','outfit','cloth'])temporaryLook[k]=floor(Math.random()*lookBook[k].length)
+   temporaryLook.extras=[3,21,32,10,4,9,36,18,12,0,11][floor(Math.random()*11)]
+   wardrobe.goal=angleNear(.18,wardrobe.rot);syncDresser()
+ }
+ byID('saveLook').onclick=()=>closeFitting(true)
+ byID('cancelLook').onclick=()=>closeFitting(false)
+ dialog.oncancel=e=>{e.preventDefault();closeFitting(false)}
+ const view=byID('mirror')
+ view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);wardrobe.start=[e.pointerId,e.clientX,wardrobe.goal]}
+ view.onpointermove=e=>{
+  if(wardrobe.start?.[0]===e.pointerId)wardrobe.goal=wardrobe.start[2]+(e.clientX-wardrobe.start[1])*tau/min(479,max(214,view.clientWidth*.79))
+ }
+ view.onpointerup=view.onpointercancel=view.onlostpointercapture=()=>wardrobe.start=null
+ byID('lookLeft').onclick=()=>turnModel(-1)
+ byID('lookRight').onclick=()=>turnModel(1)
+ byID('testStep').onclick=()=>{wardrobe.running=!wardrobe.running;refresh=true;fittingMotion()}
+ addEventListener('resize',()=>wardrobe.rect=null)
+}
+function openFitting(){
+ if(fitting||mode!=='walk')return
+ resetInput();clearTimeout(touchTimer);tappedAt=-1000
+ fitting=true;temporaryLook={...myLook}
+ if(!wardrobe.room)makeStage()
+ Object.assign(wardrobe,{start:null,rot:.185,goal:.185,tab:0,rect:null,clock:0,actorTime:0,running:false})
+ walker.root.position.set(0,0,0);walker.root.rotation.set(0,.185,0)
+ walker.shadowBlob.rotation.set(-H,0,0)
+ wardrobe.room.add(walker.root)
+ byID('dressing').showModal()
+ document.body.classList.add('wardOpen');fittingMotion();syncDresser(false)
+ byID('wearNav').firstChild.focus({preventScroll:true})
+ validStill=false
+}
+function closeFitting(save){
+ if(!fitting)return
+ let stored=false
+ if(save){
+   myLook={...temporaryLook}
+   try{localStorage.setItem(closetKey,JSON.stringify(myLook));stored=true}catch{}
+ }
+ renewCitizen(myLook);temporaryLook=null;fitting=false
+ byID('dressing').close()
+ document.body.classList.remove('wardOpen')
+ resetInput();refresh=true;validStill=false;haveFrame=false;updateUI()
+ if(save)toast(stored?'新造型已保存在本机':'已换好，本次打开有效')
+ canvas.focus({preventScroll:true})
+}
+
+function makeStage(){
+ const room=wardrobe.room=new T.Scene()
+ const cam=wardrobe.cam=new T.OrthographicCamera(-2,2,2,-2,.1,48)
+ const bg=wardrobe.back=new T.Mesh(new T.PlaneGeometry(2,2),pass(`
+   varying vec2 vUv; uniform vec4 view;
+   void main(){
+    vec2 uv=(vUv-view.xy)*view.zw;
+    float vignette=dot(uv,uv);
+    float sky=exp(-vignette*.72);
+    vec3 color=mix(vec3(.042,.062,.134),vec3(.171,.291,.376),sky);
+    vec2 near=uv-vec2(-.38,.48);
+    color+=vec3(.116,.171,.178)*exp(-dot(near,near)*1.45);
+    vec2 glow=uv+vec2(.07,.62);
+    color+=vec3(.197,.087,.003)*exp(-dot(glow,glow)*2.84);
+    float l=length(uv-vec2(0.,.129));
+    color+=vec3(.091,.107,.134)*(1.-smoothstep(.812,.818,l))*.39;
+    color+=vec3(.113,.093,.052)*(1.-smoothstep(.001,.004,abs(l-.856)));
+    color+=.014*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5);
+    gl_FragColor=vec4(color,1.);
+   }`,{view:U(new T.Vector4())}))
+ bg.renderOrder=-81;bg.frustumCulled=false;room.add(bg)
+ function podium(y,r,h,base,top=base){
+   const g=new T.CylinderGeometry(r,r,h,96)
+   const m=new T.ShaderMaterial({
+    vertexShader:`varying vec3 n,q;void main(){n=normal;q=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec3 n,q;uniform vec3 side,top;void main(){
+      float d=length(q.xz);
+      vec3 color=mix(side*(.86+.28*dot(n,normalize(vec3(-.66,.41,.71)))),top*(1.13-.22*d),step(.58,n.y));
+      if(n.y>.6&&abs(d-.746)<.005)color+=.154;
+      gl_FragColor=vec4(color,1.);
+    }`,uniforms:{top:U(V(...rgb(top))),side:U(V(...rgb(base)))}
+   })
+   const model=new T.Mesh(g,m);model.position.y=y;room.add(model)
+ }
+ podium(-.099,.861,.077,'#182737')
+ podium(-.066,.864,.017,'#f6cb82')
+ podium(-.03,.852,.057,'#425969','#708894')
+}
+function drawFitting(t,dt){
+ const h=wardrobe
+ h.clock+=dt
+ if(!h.rect)h.rect=byID('mirror').getBoundingClientRect()
+ const r=h.rect
+ const cx=(r.left+r.width*.5)/W,cy=1-(r.top+r.height*.508)/Ht
+ const m=h.cam
+ h.rot=ease(h.rot,h.goal,dt,h.start?18:9,.0001)
+ h.actorTime+=dt*1.941
+ walker.root.rotation.y=h.rot
+ const base=walker.umbrella?1.133:.899
+ const maxH=walker.umbrella?1.536:1.263, maxW=walker.umbrella?1.574:1.07
+ const scale=min(max(1,r.width)/(2*maxW),max(1,r.height)/(2*maxH))
+ m.left=-cx*W/scale;m.right=(1-cx)*W/scale;m.top=(1-cy)*Ht/scale;m.bottom=-cy*Ht/scale
+ m.position.set(0,base+1.25,8);m.lookAt(V(0,base,0));m.updateProjectionMatrix()
+ h.back.material.uniforms.view.value.set(cx,cy,W/(maxH*scale),Ht/(maxH*scale))
+ const running=h.running
+ poseCitizen(walker,(reduced&&!running)?0:h.clock,running?h.actorTime*tau:0,+running,0,0)
+ if(wardrobe.running||!reduced||refresh||!h.done||h.goal!==h.rot){
+   renderer.setRenderTarget(main);renderer.render(h.room,m)
+   finish.uniforms.frameRadius.value=maxH
+   finish.uniforms.glow.value=0
+   finish.uniforms.near.value=m.near;finish.uniforms.far.value=m.far
+   quad.material=finish;renderer.setRenderTarget(null);renderer.render(screen,screenCamera)
+   finish.uniforms.near.value=camera.near;finish.uniforms.far.value=camera.far
+   refresh=false;h.done=h.goal===h.rot
+ }
 }
 
 document.addEventListener('visibilitychange',()=>{

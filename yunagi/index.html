@@ -102,6 +102,7 @@ dt{color:var(--gold)}dd{line-height:1.7}
  #dock .compact svg{display:none}
 }
 @media(max-width:365px){
+ #dock button{font-size:12px;padding-inline:6px}
  #brand>svg{display:none}.bar button{padding:0 8px}.bar .icon{width:31px}
  #dock button:not(.icon) svg{display:none}
 }
@@ -3757,7 +3758,7 @@ function computeCamera(dt){
   b.u.uBlock.value.set(...b.root.position.toArray(),b.i)
  }
  if(prevScatter!==scatter||prevSolo!==solo)refresh=true
- if(spin){aim[0]+=dt*.148}
+ if(spin){if(mode==='figure')turnGoal+=dt*.68;else aim[0]+=dt*.148}
  for(let i=0;i<pose.length;i++)pose[i]=ease(pose[i],aim[i],dt,8.49,.000012)
  ;[az,el,zoom]=pose
  turnAngle=ease(turnAngle,turnGoal,dt,11.52,.00007)
@@ -3989,7 +3990,7 @@ window.addEventListener('keydown',e=>{
  if(e.key==='?')help(true)
 })
 const trips=[
- [0,-1,'town'],[4.8,0,'shop'],[10.3,0,'wagashi'],[14.6,0,'vending'],[20.9,0,'room'],[25.9,-1,'town'],
+ [0,-1,'town'],[4.8,0,'shop'],[9.1,0,'wagashi'],[12.3,0,'figure'],[17.1,0,'vending'],[21.8,0,'room'],[25.9,-1,'town'],
  [29.3,1,'ramen'],[34.8,1,'soup'],[41.1,1,'room'],[45.7,-1,'town'],[49.1,2,'flowers'],[54.2,2,'bouquet'],[59.4,2,'cat'],
  [65,-1,'town'],[67.9,3,'station'],[72.5,3,'platform'],[77.1,3,'tram'],[83,-1,'town']
 ]
@@ -4012,7 +4013,7 @@ function tickTour(){
    if(next===trips.length-1)railWait=anim+1.65
  }
  if(t>92&&tramState==='park'&&train<-8)parkTo(0)
- if(mode==='figure')turnGoal+=.019
+ if(mode==='figure')turnGoal=tau*travel(t,12.94,16.85)
  else if(cues.includes(mode)||mode==='town')aim[0]=angleNear(preset(mode)[0]-.121+.059*(t-trips[next][0]),az)
 }
 
@@ -4129,7 +4130,7 @@ function makeCollectible(){
  item.frustumCulled=false;item.renderOrder=-1
  scene.add(item)
  return function updateModel(){
-  item.visible=playhead>4.13
+  item.visible=shared.uBuild.value>4.13
   item.rotation.y=turnAngle
   let lod=fit<2.86?high:low
   if(g.index!==lod)g.setIndex(lod)
@@ -4465,7 +4466,6 @@ function draw(t,dt){
  u.uHaze.value=clamp((fit*min(1,aspect)-.46)/1.12)
  finish.uniforms.glow.value=.151+.15*u.uHaze.value
  showFigurine()
- collectible.visible=blocks[0].root.visible&&(selection===0||solo>.001)
  back.material.uniforms.size.value=(15.99+scatter*2.38-(8.05+scatter*2.38)*solo)/fit
  back.material.uniforms.shift.value.set(-pose[3]/17,-pose[4]/17)
  const moved=refresh||!prevCam.equals(camera.matrixWorld)||abs(prevFov-camera.fov)>.00002
@@ -4669,6 +4669,7 @@ function updateUI(){
   add('town','街区',()=>layout(false),!splitView)
   add('split','分格',()=>layout(true),splitView)
   sep()
+  add('spin','手办',()=>visit(0,true,'figure'),undefined,'compact')
   if(!splitView){
    const running=tramState!=='park'||railWait>0
    add('tram',running?'行驶中':train<-8?'回站':'发车',requestTrip,undefined,'compact').disabled=running
@@ -4683,9 +4684,10 @@ function updateUI(){
   if(full){
    if(selection!==3)add('up','掀屋顶',()=>goMode('room'),undefined,'compact')
    if(selection===0){
+    add('spin','看手办',()=>goMode('figure'),undefined,'accent compact')
     add('sweet','甜品柜',()=>goMode('wagashi'),undefined,'compact')
     add('vend','售货机',()=>goMode('vending'),undefined,'compact')
-    hint='点玻璃门开门，点招牌看甜品柜'
+    hint='耿鬼和皮卡丘在甜品柜上　·　按 F 近看'
    }else if(selection===1){
     add('soup','尝碗面',()=>goMode('soup'),undefined,'accent')
     hint='点暖帘看拉面，点屋顶看后厨'
@@ -4700,7 +4702,8 @@ function updateUI(){
     hint='点电车看车厢，发车时会自动拼合街区'
    }
   }else if(mode==='room'){
-    add('up','盖回屋顶',()=>goMode(cues[selection]))
+    add('up','盖回屋顶',()=>goMode(cues[selection]),undefined,'compact')
+    if(selection===0)add('spin','看手办',()=>goMode('figure'),undefined,'accent compact')
     const dest=['wagashi','soup','bouquet'][selection]
     add(['sweet','soup','flower'][selection],['甜品柜','拉面','花束'][selection],()=>goMode(dest),undefined,'accent')
     hint='拖动环顾店内'
@@ -4711,7 +4714,7 @@ function updateUI(){
   }else if(mode==='figure'){
    add('spin','转半圈',()=>turnGoal+=PI)
    add('sweet','甜品柜',()=>goMode('wagashi'))
-   hint='左右拖动旋转手办，上下拖动调整视线'
+   hint='耿鬼和皮卡丘　·　左右拖动旋转手办'
   }else if(mode==='vending'){
    add('vend',canID<0?'帮我选一瓶':'取出饮料',()=>{
     if(canID>=0){takeCan();return}
